@@ -1,0 +1,29 @@
+<!-- Ion · Paginated table · ion.js. Client-side paging: table[data-page-size] + nav[data-pagination][data-target]. -->
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-stack">
+        <h3 class="ion-box__title">Recent calls</h3>
+        <table class="ion-table" id="calls-table" data-page-size="4">
+          <thead><tr><th>Topic</th><th>Outcome</th><th>Duration</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Booking request</td><td>Resolved</td><td>1:12</td><td class="is-strong">+$240</td></tr>
+            <tr><td>Card declined</td><td>Transferred</td><td>3:40</td><td class="is-strong">—</td></tr>
+            <tr><td>Opening hours</td><td>Resolved</td><td>0:28</td><td class="is-strong">—</td></tr>
+            <tr><td>Reschedule</td><td>Resolved</td><td>1:55</td><td class="is-strong">+$90</td></tr>
+            <tr><td>Refund status</td><td>Transferred</td><td>4:02</td><td class="is-strong">—</td></tr>
+            <tr><td>New patient</td><td>Booked</td><td>2:31</td><td class="is-strong">+$180</td></tr>
+            <tr><td>Wrong number</td><td>Dropped</td><td>0:09</td><td class="is-strong">—</td></tr>
+            <tr><td>Insurance check</td><td>Resolved</td><td>2:48</td><td class="is-strong">—</td></tr>
+            <tr><td>Cancel visit</td><td>Resolved</td><td>1:03</td><td class="is-strong">−$60</td></tr>
+            <tr><td>After-hours triage</td><td>Transferred</td><td>3:15</td><td class="is-strong">—</td></tr>
+          </tbody>
+        </table>
+        <nav data-pagination data-target="#calls-table" data-current="1" data-size="sm" aria-label="Call pages"></nav>
+      </div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>

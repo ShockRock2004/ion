@@ -1,0 +1,73 @@
+<!-- Ion · Sidebar navbar · ion.js. Navigation of every page: 16rem ⇄ icon rail (Ctrl/⌘+B), rail flyout cards, mobile sheet. Drop ion-shell--framed for full page. -->
+<div class="ion-shell ion-shell--framed" data-sidebar-shell>
+  <aside class="ion-sidebar" data-sidebar aria-label="Workspace">
+    <div class="ion-sidebar__panel">
+      <div class="ion-sidebar__header">
+        <div class="ion-sidebar__brand">
+          <span class="ion-sidebar__logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+          <button class="ion-sidebar__workspace" type="button"><span>Northpine Dental</span><i data-lucide="chevrons-up-down"></i></button>
+          <button class="ion-sidebar__close" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <nav class="ion-sidebar__content" aria-label="Main">
+        <div class="ion-sidebar__group">
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="#"><span class="ion-sidebar__icon"><i data-lucide="search"></i></span><span class="ion-sidebar__label">Search</span></a></li>
+            <li><a class="ion-sidebar__item" href="#"><span class="ion-sidebar__icon"><i data-lucide="inbox"></i></span><span class="ion-sidebar__label">Inbox</span><span class="ion-sidebar__badge">4</span></a></li>
+          </ul>
+        </div>
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">Calls</div>
+          <ul class="ion-sidebar__menu">
+            <li>
+      <button class="ion-sidebar__item" type="button" aria-expanded="false" aria-controls="sb-calls"><span class="ion-sidebar__icon"><i data-lucide="phone"></i></span><span class="ion-sidebar__label">Calls</span><span class="ion-sidebar__badge">3</span><span class="ion-sidebar__chevron"><i data-lucide="chevron-right"></i></span></button>
+      <div class="ion-sidebar__sub" id="sb-calls"><ul>
+        <li><a class="ion-sidebar__subitem" href="#" aria-current="page">Live</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">History</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">Voicemail</a></li>
+      </ul></div>
+    </li>
+            <li>
+      <button class="ion-sidebar__item" type="button" aria-expanded="false" aria-controls="sb-agents"><span class="ion-sidebar__icon"><i data-lucide="bot"></i></span><span class="ion-sidebar__label">Agents</span><span class="ion-sidebar__badge">3</span><span class="ion-sidebar__chevron"><i data-lucide="chevron-right"></i></span></button>
+      <div class="ion-sidebar__sub" id="sb-agents"><ul>
+        <li><a class="ion-sidebar__subitem" href="#">Front desk</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">Scheduling</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">Billing</a></li>
+      </ul></div>
+    </li>
+            <li><a class="ion-sidebar__item" href="#"><span class="ion-sidebar__icon"><i data-lucide="audio-lines"></i></span><span class="ion-sidebar__label">Voices</span></a></li>
+            <li>
+      <button class="ion-sidebar__item" type="button" aria-expanded="false" aria-controls="sb-flows"><span class="ion-sidebar__icon"><i data-lucide="workflow"></i></span><span class="ion-sidebar__label">Flows</span><span class="ion-sidebar__badge">3</span><span class="ion-sidebar__chevron"><i data-lucide="chevron-right"></i></span></button>
+      <div class="ion-sidebar__sub" id="sb-flows"><ul>
+        <li><a class="ion-sidebar__subitem" href="#">Routing</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">Hand-offs</a></li>
+        <li><a class="ion-sidebar__subitem" href="#">Templates</a></li>
+      </ul></div>
+    </li>
+            <li><a class="ion-sidebar__item" href="#"><span class="ion-sidebar__icon"><i data-lucide="chart-no-axes-column"></i></span><span class="ion-sidebar__label">Insights</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="ion-sidebar__footer">
+        <button class="ion-sidebar__user" type="button">
+          <span class="ion-sidebar__avatar">MR</span>
+          <span class="ion-sidebar__who"><b>Maya Reyes</b><small>maya@northpine.dental</small></span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div class="ion-shell__inset">
+    <header class="ion-shell__header">
+      <button class="ion-shell__trigger" type="button" data-sidebar-trigger aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+      <span class="ion-shell__divider"></span>
+      <p class="ion-shell__title" data-sidebar-title>Live</p>
+      <div class="ion-shell__end"><span class="ion-kbd" data-sidebar-shortcut>Ctrl+B</span><button data-theme-toggle data-size="sm"></button></div>
+    </header>
+    <div style="padding:28px">
+      <span class="t-label t-muted">Tuesday, November 10</span>
+      <p class="t-subheading-sm" style="margin:8px 0 0">3 calls in progress.</p>
+      <p class="t-muted" style="margin-top:8px;max-width:28rem">Collapse the sidebar and hover an icon to see its menu as a card.</p>
+    </div>
+  </div>
+</div>

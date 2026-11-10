@@ -1,0 +1,17 @@
+<!-- Ion · Donut chart · ion.css + ion.js + ion-charts.js. ≤ 5 segments; periods switch with a segmented control. -->
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-chart-head">
+        <span class="ion-chart-head__icon"><i data-lucide="chart-pie"></i></span>
+        <div><h4>Call outcomes</h4><p>Share of answered calls</p></div>
+      </div>
+      <div data-chart="donut"><script type="application/json">
+      {"series": ["Resolved", "Booked", "Transferred", "Voicemail", "Dropped"], "periods": [{"name": "Week", "values": [1420, 610, 402, 251, 74]}, {"name": "Month", "values": [6020, 2480, 1710, 990, 310]}, {"name": "Quarter", "values": [17800, 7600, 5100, 2900, 870]}], "default": 1}
+      </script></div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>

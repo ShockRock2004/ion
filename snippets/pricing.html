@@ -1,0 +1,47 @@
+<!-- Ion · Pricing · ion.js. Billing toggle swaps every [data-price]; exactly one featured (blue) plan. -->
+<div data-pricing>
+  <div class="ion-toggle-row">
+    <span data-toggle-set="off">Monthly</span>
+    <button class="ion-toggle" type="button" role="switch" aria-checked="false" aria-label="Bill annually" data-billing-toggle><div class="ion-toggle__track"></div><div class="ion-toggle__knob"></div></button>
+    <span data-toggle-set="on">Annually</span>
+  </div>
+  <div class="ion-pricing">
+  <div class="ion-plan">
+    <div class="ion-plan__head">
+      <h2 class="ion-plan__name">Starter</h2>
+      <h3 class="ion-plan__price"><span data-price data-monthly="49" data-annual="490">$49/mo</span></h3>
+      <p class="ion-plan__desc">One line, one agent. For small teams that never want to miss a call.</p>
+    </div>
+    <div class="ion-plan__cta">
+      <a class="ion-btn ion-btn--light ion-btn--block" href="#">Start with Starter</a>
+      <div class="ion-plan__billing"><span data-billing-note>Billed monthly</span></div>
+    </div>
+    <div class="ion-plan__features">
+      <span>Includes:</span>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>500 call minutes / mo</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>1 phone number</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>4 stock voices</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Email support</span></div>
+    </div>
+  </div>
+  <div class="ion-plan ion-plan--featured">
+    <div class="ion-plan__glow"></div>
+    <div class="ion-plan__head">
+      <h2 class="ion-plan__name">Scale</h2>
+      <h3 class="ion-plan__price"><span data-price data-monthly="199" data-annual="1990">$199/mo</span></h3>
+      <p class="ion-plan__desc">Every line, every language. For teams running support and sales on voice.</p>
+    </div>
+    <div class="ion-plan__cta">
+      <a class="ion-btn ion-btn--blue ion-btn--block" href="#">Upgrade to Scale</a>
+      <div class="ion-plan__billing"><span data-billing-note>Billed monthly</span></div>
+    </div>
+    <div class="ion-plan__features">
+      <span>Includes:</span>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>5,000 call minutes / mo</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>10 phone numbers</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Warm transfers + CRM sync</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Priority 24/7 support</span></div>
+    </div>
+  </div>
+  </div>
+</div>

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ion · Voice agents for every call</title>
+  <meta name="description" content="Ion answers, books and routes your calls in 30+ languages.">
+  <!-- GENERATED from demo/site.template.html + snippets/ by scripts/build.py. Do not edit. -->
+  <script src="../ion/ion-mode.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <link rel="stylesheet" href="../ion/ion.css">
+</head>
+<body>
+<div class="ion-shell" data-sidebar-shell data-scrollspy>
+  <aside class="ion-sidebar" data-sidebar aria-label="Ion">
+    <div class="ion-sidebar__panel">
+      <div class="ion-sidebar__header">
+        <div class="ion-sidebar__brand">
+          <span class="ion-sidebar__logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ion-sidebar__brand-name">Ion</span>
+          <button class="ion-sidebar__close" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <nav class="ion-sidebar__content" aria-label="Main">
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">On this page</div>
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="#home" aria-current="page"><span class="ion-sidebar__icon"><i data-lucide="house"></i></span><span class="ion-sidebar__label">Home</span></a></li>
+            <li><a class="ion-sidebar__item" href="#features"><span class="ion-sidebar__icon"><i data-lucide="layers"></i></span><span class="ion-sidebar__label">Features</span></a></li>
+            <li><a class="ion-sidebar__item" href="#insights"><span class="ion-sidebar__icon"><i data-lucide="chart-no-axes-column"></i></span><span class="ion-sidebar__label">Insights</span></a></li>
+            <li><a class="ion-sidebar__item" href="#voices"><span class="ion-sidebar__icon"><i data-lucide="audio-lines"></i></span><span class="ion-sidebar__label">Voices</span></a></li>
+            <li><a class="ion-sidebar__item" href="#integrations"><span class="ion-sidebar__icon"><i data-lucide="plug"></i></span><span class="ion-sidebar__label">Integrations</span></a></li>
+            <li><a class="ion-sidebar__item" href="#pricing"><span class="ion-sidebar__icon"><i data-lucide="badge-dollar-sign"></i></span><span class="ion-sidebar__label">Pricing</span></a></li>
+            <li><a class="ion-sidebar__item" href="#languages"><span class="ion-sidebar__icon"><i data-lucide="languages"></i></span><span class="ion-sidebar__label">Languages</span></a></li>
+            <li><a class="ion-sidebar__item" href="#get-started"><span class="ion-sidebar__icon"><i data-lucide="rocket"></i></span><span class="ion-sidebar__label">Get started</span></a></li>
+          </ul>
+        </div>
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">Resources</div>
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="index.html"><span class="ion-sidebar__icon"><i data-lucide="blocks"></i></span><span class="ion-sidebar__label">Components</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="ion-sidebar__footer">
+        <div class="ion-sidebar__mode"><button data-theme-toggle></button><span>Light / dark</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ion-shell__inset">
+    <header class="ion-shell__header ion-shell__header--sticky">
+      <button class="ion-shell__trigger" type="button" data-sidebar-trigger aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+      <span class="ion-shell__divider"></span>
+      <p class="ion-shell__title" data-sidebar-title>Home</p>
+      <div class="ion-shell__end"><a class="ion-btn ion-btn--blue ion-btn--sm" href="#pricing">Get a number</a></div>
+    </header>
+<main class="ion-page">
+  <div class="ion-container">
+
+    <!-- HERO -->
+    <div class="ion-hero" id="home">
+      <div class="ion-hero__glow-mobile"></div>
+      <div class="ion-hero__inner">
+<div class="ion-orbits">
+  <svg aria-hidden="true"><circle cx="50%" cy="50%" r="300"/></svg>
+  <div class="ion-orbit ion-orbit--ring" style="--duration:40;--radius:300;--angle:0"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true" style="opacity:0.7"><path d="M42 21C42 32.598 32.598 42 21 42C9.40202 42 0 32.598 0 21C0 9.40202 9.40202 0 21 0C32.598 0 42 9.40202 42 21ZM1.00838 21C1.00838 32.0411 9.95893 40.9916 21 40.9916C32.0411 40.9916 40.9916 32.0411 40.9916 21C40.9916 9.95893 32.0411 1.00838 21 1.00838C9.95893 1.00838 1.00838 9.95893 1.00838 21Z" fill="currentColor"/><circle cx="21" cy="21" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:40;--radius:300;--angle:180"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.8"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+  <svg aria-hidden="true"><circle cx="50%" cy="50%" r="400"/></svg>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:80;--radius:400;--angle:0"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.5"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--ring" style="--duration:80;--radius:400;--angle:120"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true" style="opacity:0.6"><path d="M42 21C42 32.598 32.598 42 21 42C9.40202 42 0 32.598 0 21C0 9.40202 9.40202 0 21 0C32.598 0 42 9.40202 42 21ZM1.00838 21C1.00838 32.0411 9.95893 40.9916 21 40.9916C32.0411 40.9916 40.9916 32.0411 40.9916 21C40.9916 9.95893 32.0411 1.00838 21 1.00838C9.95893 1.00838 1.00838 9.95893 1.00838 21Z" fill="currentColor"/><circle cx="21" cy="21" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:80;--radius:400;--angle:240"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.9"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+  <svg aria-hidden="true"><circle cx="50%" cy="50%" r="500"/></svg>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:200;--radius:500;--angle:0"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.5"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:200;--radius:500;--angle:90"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.9"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--ring" style="--duration:200;--radius:500;--angle:180"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true" style="opacity:0.6"><path d="M42 21C42 32.598 32.598 42 21 42C9.40202 42 0 32.598 0 21C0 9.40202 9.40202 0 21 0C32.598 0 42 9.40202 42 21ZM1.00838 21C1.00838 32.0411 9.95893 40.9916 21 40.9916C32.0411 40.9916 40.9916 32.0411 40.9916 21C40.9916 9.95893 32.0411 1.00838 21 1.00838C9.95893 1.00838 1.00838 9.95893 1.00838 21Z" fill="currentColor"/><circle cx="21" cy="21" r="10" fill="currentColor"/></svg></div>
+  <div class="ion-orbit ion-orbit--dot" style="--duration:200;--radius:500;--angle:270"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style="opacity:0.9"><circle cx="10" cy="10" r="10" fill="currentColor"/></svg></div>
+</div>
+        <div class="ion-hero__copy">
+          <div class="ion-reveal" style="--delay:.1s">
+<a class="ion-badge" href="#">
+  <span><span class="ion-badge__spark"></span></span>
+  <span class="ion-badge__backdrop"></span>
+  <span class="ion-badge__label"><span class="ion-badge__tag">NEW</span>Ion Voice 2 is live</span>
+</a>
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <h1 class="ion-hero__title">Every call, <span class="ion-accent">answered</span></h1>
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <p>Ion puts a voice agent on your phone line. It books, routes and resolves calls in 30+ languages, without hold music.</p>
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <div class="ion-hero__actions">
+              <a class="ion-btn ion-btn--primary" href="#pricing">Start free <i data-lucide="arrow-right" class="ion-btn__arrow"></i></a>
+              <a class="ion-btn ion-btn--ghost" href="#voices">Hear the voices</a>
+            </div>
+          </div>
+          <div class="ion-frame-wrap ion-reveal" style="--delay:.2s">
+            <div class="ion-frame">
+              <div class="ion-frame__glow"></div>
+              <div class="ion-frame__glow-2"></div>
+              <div class="ion-frame__screen ion-frame__screen--live">
+                <div class="ion-panel-grid">
+                  <div class="ion-stack">
+                    <div class="ion-stat-row">
+                      <div><span class="t-label t-muted">Live now</span><div class="ion-stat">3 calls</div><div class="ion-delta"><i data-lucide="trending-up"></i>Avg. answer 0.4 s</div></div>
+                      <span class="ion-spinner ion-spinner--lg ion-spinner--glow"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,20a9,9,0,1,1,9-9A9,9,0,0,1,12,21Z" transform="matrix(0 0 0 0 12 12)"><animateTransform id="SVGBGG9rcpE" attributeName="transform" begin="0;SVGryjChH5y.end" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="translate" values="12 12;0 0"/><animateTransform additive="sum" attributeName="transform" begin="0;SVGryjChH5y.end" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="scale" values="0;1"/><animate attributeName="opacity" begin="0;SVGryjChH5y.end" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" values="1;0"/></path><path fill="currentColor" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,20a9,9,0,1,1,9-9A9,9,0,0,1,12,21Z" transform="matrix(0 0 0 0 12 12)"><animateTransform id="SVG0KQtjdtU" attributeName="transform" begin="SVGBGG9rcpE.begin+0.2s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="translate" values="12 12;0 0"/><animateTransform additive="sum" attributeName="transform" begin="SVGBGG9rcpE.begin+0.2s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="scale" values="0;1"/><animate attributeName="opacity" begin="SVGBGG9rcpE.begin+0.2s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" values="1;0"/></path><path fill="currentColor" d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,20a9,9,0,1,1,9-9A9,9,0,0,1,12,21Z" transform="matrix(0 0 0 0 12 12)"><animateTransform id="SVGryjChH5y" attributeName="transform" begin="SVGBGG9rcpE.begin+0.4s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="translate" values="12 12;0 0"/><animateTransform additive="sum" attributeName="transform" begin="SVGBGG9rcpE.begin+0.4s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" type="scale" values="0;1"/><animate attributeName="opacity" begin="SVGBGG9rcpE.begin+0.4s" calcMode="spline" dur="1.2s" keySplines=".52,.6,.25,.99" values="1;0"/></path></svg></span>
+                    </div>
+                    <div id="hero-wave" data-waveform data-height="72"></div>
+                  </div>
+<table class="ion-table">
+  <thead><tr><th>Line</th><th>Calls</th><th>Avg. handle</th><th>CSAT</th></tr></thead>
+  <tbody>
+    <tr><td>Front desk</td><td>1,284</td><td>1:42</td><td class="is-strong">4.8</td></tr>
+    <tr><td>Scheduling</td><td>962</td><td>2:05</td><td class="is-strong">4.7</td></tr>
+    <tr><td>Billing</td><td>611</td><td>3:18</td><td class="is-strong">4.5</td></tr>
+  </tbody>
+</table>
+                </div>
+              </div>
+            </div>
+            <div class="ion-frame-fade"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO STRIP -->
+    <div class="ion-reveal">
+<div class="ion-logos">
+  <h4 class="ion-logos__title">Trusted by <span class="ion-accent">fast-moving</span> teams</h4>
+  <div class="ion-logos__row">
+    <span class="ion-logos__word">Kestrel</span><span class="ion-logos__word">Lumio</span><span class="ion-logos__word">Quayside</span><span class="ion-logos__word">Northpine</span>
+  </div>
+</div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="ion-section" id="features">
+      <div class="ion-reveal">
+        <div class="ion-section-head">
+          <h2>Built for the <span class="ion-accent">phone line</span></h2>
+          <p>Real conversations, real hand-offs and a record of every call. Ion sounds like your team on its best day.</p>
+        </div>
+      </div>
+      <div class="ion-reveal" style="width:100%">
+<div class="ion-bento">
+  <div class="ion-box">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="zap"></i>Sub-second replies</h3></div>
+        <p class="ion-box__text">Streaming speech in, streaming speech out. Ion answers in under 400 ms.</p>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+  <div class="ion-box">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="book-open"></i>Knows your business</h3></div>
+        <p class="ion-box__text">Point Ion at your docs, CRM and calendar. It answers with your facts.</p>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+  <div class="ion-box ion-span-md-2">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="arrow-right-left"></i>Clean hand-offs</h3></div>
+        <p class="ion-box__text">Warm transfers land with a summary already on the agent's screen.</p>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+  <div class="ion-box ion-span-lg-2">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="shield-check"></i>Private by default</h3></div>
+        <p class="ion-box__text">Calls are encrypted end to end and redacted before anything is stored.</p>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+  <div class="ion-box">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="gauge"></i>Every call scored</h3></div>
+        <p class="ion-box__text">Sentiment, outcome and handle time land on your dashboard the moment a call ends.</p>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="ion-section" id="insights">
+      <div class="ion-reveal">
+        <div class="ion-section-head ion-section-head--wide">
+          <h2>Your calls, <span class="ion-accent">in focus</span></h2>
+          <p>See what callers ask, how each call ended and where Ion handed off, as it happens.</p>
+        </div>
+      </div>
+      <div class="ion-panel-grid">
+        <div class="ion-reveal">
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-panel__corner-glow"></div>
+      <div class="ion-chart-head">
+        <span class="ion-chart-head__icon"><i data-lucide="trending-up"></i></span>
+        <div><h4>Calls handled</h4><p>Per month, this year vs last</p></div>
+      </div>
+      <div data-chart="line"><script type="application/json">
+      {"labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "series": [{"name": "2026", "values": [4200, 4900, 5300, 6100, 6800, 7400, 8100, 8900, 9300, 10200, 11000, 11900]}, {"name": "2025", "values": [2100, 2400, 2900, 3100, 3600, 3900, 4300, 4600, 5100, 5400, 5900, 6300]}]}
+      </script></div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>
+        </div>
+        <div class="ion-reveal" style="--delay:.1s">
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-chart-head">
+        <span class="ion-chart-head__icon"><i data-lucide="chart-pie"></i></span>
+        <div><h4>Call outcomes</h4><p>Share of answered calls</p></div>
+      </div>
+      <div data-chart="donut"><script type="application/json">
+      {"series": ["Resolved", "Booked", "Transferred", "Voicemail", "Dropped"], "periods": [{"name": "Week", "values": [1420, 610, 402, 251, 74]}, {"name": "Month", "values": [6020, 2480, 1710, 990, 310]}, {"name": "Quarter", "values": [17800, 7600, 5100, 2900, 870]}], "default": 1}
+      </script></div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>
+        </div>
+        <div class="ion-reveal">
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-panel__corner-glow"></div>
+      <div class="ion-stack">
+        <h3 class="ion-box__title">Calls this week</h3>
+        <p class="ion-box__text">Every call Ion answered, by line.</p>
+        <div class="ion-stat-row">
+          <div><div class="ion-stat">2,857</div><div class="ion-delta"><i data-lucide="trending-up"></i>+18% vs last week</div></div>
+          <div class="ion-actions">
+            <button class="ion-icon-btn" type="button" aria-label="Filter"><i data-lucide="filter"></i></button>
+            <button class="ion-icon-btn" type="button" aria-label="Download"><i data-lucide="download"></i></button>
+          </div>
+        </div>
+        <table class="ion-table">
+          <thead><tr><th>Line</th><th>Calls</th><th>Avg. handle</th><th>CSAT</th></tr></thead>
+          <tbody>
+            <tr><td>Front desk</td><td>1,284</td><td>1:42</td><td class="is-strong">4.8</td></tr>
+            <tr><td>Scheduling</td><td>962</td><td>2:05</td><td class="is-strong">4.7</td></tr>
+            <tr><td>Billing</td><td>611</td><td>3:18</td><td class="is-strong">4.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>
+        </div>
+        <div class="ion-reveal" style="--delay:.1s">
+<div class="ion-panel">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-stack">
+        <h3 class="ion-box__title">Recent calls</h3>
+        <table class="ion-table" id="calls-table" data-page-size="4">
+          <thead><tr><th>Topic</th><th>Outcome</th><th>Duration</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Booking request</td><td>Resolved</td><td>1:12</td><td class="is-strong">+$240</td></tr>
+            <tr><td>Card declined</td><td>Transferred</td><td>3:40</td><td class="is-strong">—</td></tr>
+            <tr><td>Opening hours</td><td>Resolved</td><td>0:28</td><td class="is-strong">—</td></tr>
+            <tr><td>Reschedule</td><td>Resolved</td><td>1:55</td><td class="is-strong">+$90</td></tr>
+            <tr><td>Refund status</td><td>Transferred</td><td>4:02</td><td class="is-strong">—</td></tr>
+            <tr><td>New patient</td><td>Booked</td><td>2:31</td><td class="is-strong">+$180</td></tr>
+            <tr><td>Wrong number</td><td>Dropped</td><td>0:09</td><td class="is-strong">—</td></tr>
+            <tr><td>Insurance check</td><td>Resolved</td><td>2:48</td><td class="is-strong">—</td></tr>
+            <tr><td>Cancel visit</td><td>Resolved</td><td>1:03</td><td class="is-strong">−$60</td></tr>
+            <tr><td>After-hours triage</td><td>Transferred</td><td>3:15</td><td class="is-strong">—</td></tr>
+          </tbody>
+        </table>
+        <nav data-pagination data-target="#calls-table" data-current="1" data-size="sm" aria-label="Call pages"></nav>
+      </div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICES -->
+    <div class="ion-section" id="voices">
+      <div class="ion-reveal">
+        <div class="ion-section-head ion-section-head--wide">
+          <h2>Pick a voice. <span class="ion-accent">Make it yours.</span></h2>
+          <p>Choose how Ion sounds, record your own greeting and hear every prompt before it goes live.</p>
+        </div>
+      </div>
+      <div class="ion-panel-grid">
+        <div class="ion-box ion-reveal"><div class="ion-box__inner" data-glow><div class="ion-box__mask"></div><div class="ion-box__content">
+          <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="audio-lines"></i>Agent voice</h3></div>
+          <p class="ion-box__text">Hover an orb to hear it.</p>
+          <div style="margin-top:24px">
+<div data-voice-picker><script type="application/json">
+{
+  "placeholder": "Select a voice…",
+  "value": "nova",
+  "name": "voice",
+  "voices": [
+    {
+      "id": "nova",
+      "name": "Nova",
+      "labels": {
+        "accent": "american",
+        "gender": "female",
+        "age": "young"
+      },
+      "description": "Warm and quick. Great for front desks.",
+      "sample": "Hi, I'm Nova. Thanks for calling, how can I help?",
+      "speech": {
+        "pitch": 1.1,
+        "rate": 1.0,
+        "lang": "en-US"
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "labels": {
+        "accent": "british",
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "description": "Calm and clear. Built for support lines.",
+      "sample": "Hi, I'm Atlas. Thanks for calling, how can I help?",
+      "speech": {
+        "pitch": 0.9,
+        "rate": 0.95,
+        "lang": "en-US"
+      }
+    },
+    {
+      "id": "sol",
+      "name": "Sol",
+      "labels": {
+        "accent": "american",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "description": "Bright and upbeat. Ideal for sales.",
+      "sample": "Hi, I'm Sol. Thanks for calling, how can I help?",
+      "speech": {
+        "pitch": 1.2,
+        "rate": 1.05,
+        "lang": "en-US"
+      }
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "labels": {
+        "accent": "australian",
+        "gender": "male",
+        "age": "young"
+      },
+      "description": "Relaxed and friendly. Good for bookings.",
+      "sample": "Hi, I'm Orion. Thanks for calling, how can I help?",
+      "speech": {
+        "pitch": 0.85,
+        "rate": 1.0,
+        "lang": "en-US"
+      }
+    }
+  ]
+}
+</script></div>
+          </div>
+        </div><div class="ion-box__spot"></div><div class="ion-box__rim"></div></div></div>
+        <div class="ion-box ion-reveal" style="--delay:.1s"><div class="ion-box__inner" data-glow><div class="ion-box__mask"></div><div class="ion-box__content">
+          <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="mic"></i>Record a greeting</h3></div>
+          <p class="ion-box__text">Your takes appear in the prompt library below.</p>
+          <div style="margin-top:24px">
+<div class="ion-stack" style="align-items:center">
+  <button id="ion-rec" data-recorder data-max="120"></button>
+  <div data-waveform data-source="#ion-rec" data-height="64" style="width:100%"></div>
+</div>
+          </div>
+        </div><div class="ion-box__spot"></div><div class="ion-box__rim"></div></div></div>
+      </div>
+      <div class="ion-reveal" style="width:100%;margin-top:24px">
+<div data-tracks data-recordings="#ion-rec"><script type="application/json">
+{"label": "Prompt library", "current": 0, "tracks": [{"title": "Greeting", "duration": 24, "synth": {"seconds": 24, "wave": "sine", "chords": [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]]}}, {"title": "Hold message", "duration": 32, "synth": {"seconds": 32, "wave": "triangle", "chords": [[261.63, 329.63, 392], [220, 277.18, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]]}}, {"title": "After hours", "duration": 28, "synth": {"seconds": 28, "wave": "sine", "chords": [[146.83, 174.61, 220], [130.81, 164.81, 196], [116.54, 146.83, 174.61], [130.81, 164.81, 196]]}}, {"title": "Voicemail", "duration": 18, "synth": {"seconds": 18, "wave": "triangle", "chords": [[164.81, 207.65, 246.94], [196, 246.94, 293.66]]}}]}
+</script></div>
+      </div>
+    </div>
+
+    <!-- INTEGRATIONS -->
+    <div class="ion-section" id="integrations">
+      <div class="ion-integrations__mobile">
+        <div class="ion-gradient-pill"></div>
+        <div class="ion-hub" style="position:relative"><span class="ion-hub__tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg></span></div>
+      </div>
+      <div class="ion-integrations__title"><h2>Plugs into your <span class="ion-accent">stack</span></h2></div>
+      <div class="ion-integrations__cta"><a class="ion-btn ion-btn--primary" href="#">See all integrations <i data-lucide="arrow-right" class="ion-btn__arrow"></i></a></div>
+      <div class="ion-reveal" style="width:100%">
+<div class="ion-integrations__stage">
+  <div class="ion-gradient-pill"></div>
+  <div class="ion-ripple-stage">
+    <div class="ion-ripple"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span></div>
+  </div>
+  <div class="ion-hub"><span class="ion-hub__tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg></span></div>
+  <div class="ion-bubble ion-bubble--sm" style="--x:-285px"><i data-lucide="mail"></i></div>
+  <div class="ion-bubble ion-bubble--md" style="--x:-210px"><i data-lucide="message-square"></i></div>
+  <div class="ion-bubble ion-bubble--lg" style="--x:-125px"><i data-lucide="phone"></i></div>
+  <div class="ion-bubble ion-bubble--lg" style="--x:125px"><i data-lucide="calendar-days"></i></div>
+  <div class="ion-bubble ion-bubble--md" style="--x:210px"><i data-lucide="database"></i></div>
+  <div class="ion-bubble ion-bubble--sm" style="--x:285px"><i data-lucide="webhook"></i></div>
+</div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="ion-section ion-section--narrow" id="pricing">
+      <div class="ion-reveal">
+        <div class="ion-section-head">
+          <h2>Simple, <span class="ion-accent">per-minute</span> pricing</h2>
+          <p>Start free with 100 minutes. Upgrade when your phone gets busy.</p>
+        </div>
+      </div>
+      <div class="ion-reveal" style="width:100%">
+<div data-pricing>
+  <div class="ion-toggle-row">
+    <span data-toggle-set="off">Monthly</span>
+    <button class="ion-toggle" type="button" role="switch" aria-checked="false" aria-label="Bill annually" data-billing-toggle><div class="ion-toggle__track"></div><div class="ion-toggle__knob"></div></button>
+    <span data-toggle-set="on">Annually</span>
+  </div>
+  <div class="ion-pricing">
+  <div class="ion-plan">
+    <div class="ion-plan__head">
+      <h2 class="ion-plan__name">Starter</h2>
+      <h3 class="ion-plan__price"><span data-price data-monthly="49" data-annual="490">$49/mo</span></h3>
+      <p class="ion-plan__desc">One line, one agent. For small teams that never want to miss a call.</p>
+    </div>
+    <div class="ion-plan__cta">
+      <a class="ion-btn ion-btn--light ion-btn--block" href="#">Start with Starter</a>
+      <div class="ion-plan__billing"><span data-billing-note>Billed monthly</span></div>
+    </div>
+    <div class="ion-plan__features">
+      <span>Includes:</span>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>500 call minutes / mo</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>1 phone number</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>4 stock voices</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Email support</span></div>
+    </div>
+  </div>
+  <div class="ion-plan ion-plan--featured">
+    <div class="ion-plan__glow"></div>
+    <div class="ion-plan__head">
+      <h2 class="ion-plan__name">Scale</h2>
+      <h3 class="ion-plan__price"><span data-price data-monthly="199" data-annual="1990">$199/mo</span></h3>
+      <p class="ion-plan__desc">Every line, every language. For teams running support and sales on voice.</p>
+    </div>
+    <div class="ion-plan__cta">
+      <a class="ion-btn ion-btn--blue ion-btn--block" href="#">Upgrade to Scale</a>
+      <div class="ion-plan__billing"><span data-billing-note>Billed monthly</span></div>
+    </div>
+    <div class="ion-plan__features">
+      <span>Includes:</span>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>5,000 call minutes / mo</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>10 phone numbers</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Warm transfers + CRM sync</span></div>
+      <div class="ion-plan__item"><i data-lucide="check"></i><span>Priority 24/7 support</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="ion-section ion-section--narrow" id="languages">
+      <div class="ion-reveal">
+        <div class="ion-section-head"><h2>Speaks <span class="ion-accent">30+</span> languages</h2>
+          <p>Callers switch languages mid-sentence. So does Ion.</p></div>
+      </div>
+      <div class="ion-reveal ion-isolate" style="position:relative;width:100%">
+        <div class="ion-gradient-pill ion-gradient-pill--wide"></div>
+<div class="ion-langs">
+  <div class="ion-lang"><span class="ion-lang__code">EN</span><span class="ion-lang__name">English</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">ES</span><span class="ion-lang__name">Spanish</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">FR</span><span class="ion-lang__name">French</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">DE</span><span class="ion-lang__name">German</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">HI</span><span class="ion-lang__name">Hindi</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">JA</span><span class="ion-lang__name">Japanese</span></div>
+  <div class="ion-lang"><span class="ion-lang__code">PT</span><span class="ion-lang__name">Portuguese</span></div>
+  <div class="ion-lang"><span class="ion-lang__more"><i data-lucide="plus"></i></span><span>And 24 more</span></div>
+</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="ion-section" id="get-started">
+      <div class="ion-cta-wrap ion-reveal">
+<div class="ion-cta">
+  <div class="ion-particles" data-particles data-quantity="80" data-quantity-mobile="35" data-ease="80"></div>
+  <div class="ion-cta__blob"></div>
+  <h2>Pick up <span class="ion-accent">every call</span></h2>
+  <p>Get a number in minutes. Your first 100 minutes are on us.</p>
+  <a class="ion-glow-btn" href="#">Start free <i data-lucide="arrow-right"></i></a>
+</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="ion-footer">
+  <div class="ion-footer__grid">
+    <div class="ion-footer__brand">
+      <div class="ion-footer__logo"><span class="ion-sidebar__logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="20.66" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg></span>Ion</div>
+      <p>Voice agents that answer, book and route every call.</p>
+    </div>
+    <div class="ion-footer__cols">
+      <div class="ion-footer__col"><h3>Product</h3><ul><li><a class="ion-link" href="#voices">Voices</a></li><li><a class="ion-link" href="#insights">Insights</a></li><li><a class="ion-link" href="#pricing">Pricing</a></li></ul></div>
+      <div class="ion-footer__col"><h3>Company</h3><ul><li><a class="ion-link" href="#">About</a></li><li><a class="ion-link" href="#">Privacy</a></li><li><a class="ion-link" href="#">Terms</a></li></ul></div>
+    </div>
+  </div>
+  <div class="ion-footer__bottom"><p>© 2026 Ion Labs. A demo site built with Ion.</p></div>
+</footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.71.0/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../ion/ion.js"></script>
+<script src="../ion/ion-charts.js"></script>
+<script src="../ion/ion-voice.js"></script>
+<script>
+  /* Demo: the hero waveform shows Ion "thinking" while the hero is in view */
+  const heroWave = document.getElementById('hero-wave');
+  new IntersectionObserver(([e]) => heroWave.waveform && heroWave.waveform.process(e.isIntersecting)).observe(heroWave);
+</script>
+</body>
+</html>

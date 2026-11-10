@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ion · Voice agents for every call</title>
+  <meta name="description" content="Ion answers, books and routes your calls in 30+ languages.">
+  <!-- GENERATED from demo/site.template.html + snippets/ by scripts/build.py. Do not edit. -->
+  <script src="../ion/ion-mode.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <link rel="stylesheet" href="../ion/ion.css">
+</head>
+<body>
+<div class="ion-shell" data-sidebar-shell data-scrollspy>
+  <aside class="ion-sidebar" data-sidebar aria-label="Ion">
+    <div class="ion-sidebar__panel">
+      <div class="ion-sidebar__header">
+        <div class="ion-sidebar__brand">
+          <span class="ion-sidebar__logo">{{logo}}</span>
+          <span class="ion-sidebar__brand-name">Ion</span>
+          <button class="ion-sidebar__close" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <nav class="ion-sidebar__content" aria-label="Main">
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">On this page</div>
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="#home" aria-current="page"><span class="ion-sidebar__icon"><i data-lucide="house"></i></span><span class="ion-sidebar__label">Home</span></a></li>
+            <li><a class="ion-sidebar__item" href="#features"><span class="ion-sidebar__icon"><i data-lucide="layers"></i></span><span class="ion-sidebar__label">Features</span></a></li>
+            <li><a class="ion-sidebar__item" href="#insights"><span class="ion-sidebar__icon"><i data-lucide="chart-no-axes-column"></i></span><span class="ion-sidebar__label">Insights</span></a></li>
+            <li><a class="ion-sidebar__item" href="#voices"><span class="ion-sidebar__icon"><i data-lucide="audio-lines"></i></span><span class="ion-sidebar__label">Voices</span></a></li>
+            <li><a class="ion-sidebar__item" href="#integrations"><span class="ion-sidebar__icon"><i data-lucide="plug"></i></span><span class="ion-sidebar__label">Integrations</span></a></li>
+            <li><a class="ion-sidebar__item" href="#pricing"><span class="ion-sidebar__icon"><i data-lucide="badge-dollar-sign"></i></span><span class="ion-sidebar__label">Pricing</span></a></li>
+            <li><a class="ion-sidebar__item" href="#languages"><span class="ion-sidebar__icon"><i data-lucide="languages"></i></span><span class="ion-sidebar__label">Languages</span></a></li>
+            <li><a class="ion-sidebar__item" href="#get-started"><span class="ion-sidebar__icon"><i data-lucide="rocket"></i></span><span class="ion-sidebar__label">Get started</span></a></li>
+          </ul>
+        </div>
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">Resources</div>
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="index.html"><span class="ion-sidebar__icon"><i data-lucide="blocks"></i></span><span class="ion-sidebar__label">Components</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="ion-sidebar__footer">
+        <div class="ion-sidebar__mode"><button data-theme-toggle></button><span>Light / dark</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ion-shell__inset">
+    <header class="ion-shell__header ion-shell__header--sticky">
+      <button class="ion-shell__trigger" type="button" data-sidebar-trigger aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+      <span class="ion-shell__divider"></span>
+      <p class="ion-shell__title" data-sidebar-title>Home</p>
+      <div class="ion-shell__end"><a class="ion-btn ion-btn--blue ion-btn--sm" href="#pricing">Get a number</a></div>
+    </header>
+<main class="ion-page">
+  <div class="ion-container">
+
+    <!-- HERO -->
+    <div class="ion-hero" id="home">
+      <div class="ion-hero__glow-mobile"></div>
+      <div class="ion-hero__inner">
+{{snippet:orbits}}
+        <div class="ion-hero__copy">
+          <div class="ion-reveal" style="--delay:.1s">
+{{snippet:badge}}
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <h1 class="ion-hero__title">Every call, <span class="ion-accent">answered</span></h1>
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <p>Ion puts a voice agent on your phone line. It books, routes and resolves calls in 30+ languages, without hold music.</p>
+          </div>
+          <div class="ion-reveal" style="--delay:.2s">
+            <div class="ion-hero__actions">
+              <a class="ion-btn ion-btn--primary" href="#pricing">Start free <i data-lucide="arrow-right" class="ion-btn__arrow"></i></a>
+              <a class="ion-btn ion-btn--ghost" href="#voices">Hear the voices</a>
+            </div>
+          </div>
+          <div class="ion-frame-wrap ion-reveal" style="--delay:.2s">
+            <div class="ion-frame">
+              <div class="ion-frame__glow"></div>
+              <div class="ion-frame__glow-2"></div>
+              <div class="ion-frame__screen ion-frame__screen--live">
+                <div class="ion-panel-grid">
+                  <div class="ion-stack">
+                    <div class="ion-stat-row">
+                      <div><span class="t-label t-muted">Live now</span><div class="ion-stat">3 calls</div><div class="ion-delta"><i data-lucide="trending-up"></i>Avg. answer 0.4 s</div></div>
+                      <span class="ion-spinner ion-spinner--lg ion-spinner--glow">{{spin:pulse-rings-multiple}}</span>
+                    </div>
+                    <div id="hero-wave" data-waveform data-height="72"></div>
+                  </div>
+{{snippet:table}}
+                </div>
+              </div>
+            </div>
+            <div class="ion-frame-fade"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO STRIP -->
+    <div class="ion-reveal">
+{{snippet:hairline}}
+    </div>
+
+    <!-- FEATURES -->
+    <div class="ion-section" id="features">
+      <div class="ion-reveal">
+        <div class="ion-section-head">
+          <h2>Built for the <span class="ion-accent">phone line</span></h2>
+          <p>Real conversations, real hand-offs and a record of every call. Ion sounds like your team on its best day.</p>
+        </div>
+      </div>
+      <div class="ion-reveal" style="width:100%">
+{{snippet:bento}}
+      </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="ion-section" id="insights">
+      <div class="ion-reveal">
+        <div class="ion-section-head ion-section-head--wide">
+          <h2>Your calls, <span class="ion-accent">in focus</span></h2>
+          <p>See what callers ask, how each call ended and where Ion handed off, as it happens.</p>
+        </div>
+      </div>
+      <div class="ion-panel-grid">
+        <div class="ion-reveal">
+{{snippet:line-chart}}
+        </div>
+        <div class="ion-reveal" style="--delay:.1s">
+{{snippet:donut}}
+        </div>
+        <div class="ion-reveal">
+{{snippet:data-panel}}
+        </div>
+        <div class="ion-reveal" style="--delay:.1s">
+{{snippet:paged-table}}
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICES -->
+    <div class="ion-section" id="voices">
+      <div class="ion-reveal">
+        <div class="ion-section-head ion-section-head--wide">
+          <h2>Pick a voice. <span class="ion-accent">Make it yours.</span></h2>
+          <p>Choose how Ion sounds, record your own greeting and hear every prompt before it goes live.</p>
+        </div>
+      </div>
+      <div class="ion-panel-grid">
+        <div class="ion-box ion-reveal"><div class="ion-box__inner" data-glow><div class="ion-box__mask"></div><div class="ion-box__content">
+          <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="audio-lines"></i>Agent voice</h3></div>
+          <p class="ion-box__text">Hover an orb to hear it.</p>
+          <div style="margin-top:24px">
+{{snippet:voice-picker}}
+          </div>
+        </div><div class="ion-box__spot"></div><div class="ion-box__rim"></div></div></div>
+        <div class="ion-box ion-reveal" style="--delay:.1s"><div class="ion-box__inner" data-glow><div class="ion-box__mask"></div><div class="ion-box__content">
+          <div class="ion-box__head"><h3 class="ion-box__title"><i data-lucide="mic"></i>Record a greeting</h3></div>
+          <p class="ion-box__text">Your takes appear in the prompt library below.</p>
+          <div style="margin-top:24px">
+{{snippet:recorder}}
+          </div>
+        </div><div class="ion-box__spot"></div><div class="ion-box__rim"></div></div></div>
+      </div>
+      <div class="ion-reveal" style="width:100%;margin-top:24px">
+{{snippet:track-chooser}}
+      </div>
+    </div>
+
+    <!-- INTEGRATIONS -->
+    <div class="ion-section" id="integrations">
+      <div class="ion-integrations__mobile">
+        <div class="ion-gradient-pill"></div>
+        <div class="ion-hub" style="position:relative"><span class="ion-hub__tile">{{logo}}</span></div>
+      </div>
+      <div class="ion-integrations__title"><h2>Plugs into your <span class="ion-accent">stack</span></h2></div>
+      <div class="ion-integrations__cta"><a class="ion-btn ion-btn--primary" href="#">See all integrations <i data-lucide="arrow-right" class="ion-btn__arrow"></i></a></div>
+      <div class="ion-reveal" style="width:100%">
+{{snippet:ripple}}
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="ion-section ion-section--narrow" id="pricing">
+      <div class="ion-reveal">
+        <div class="ion-section-head">
+          <h2>Simple, <span class="ion-accent">per-minute</span> pricing</h2>
+          <p>Start free with 100 minutes. Upgrade when your phone gets busy.</p>
+        </div>
+      </div>
+      <div class="ion-reveal" style="width:100%">
+{{snippet:pricing}}
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="ion-section ion-section--narrow" id="languages">
+      <div class="ion-reveal">
+        <div class="ion-section-head"><h2>Speaks <span class="ion-accent">30+</span> languages</h2>
+          <p>Callers switch languages mid-sentence. So does Ion.</p></div>
+      </div>
+      <div class="ion-reveal ion-isolate" style="position:relative;width:100%">
+        <div class="ion-gradient-pill ion-gradient-pill--wide"></div>
+{{snippet:lang-grid}}
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="ion-section" id="get-started">
+      <div class="ion-cta-wrap ion-reveal">
+{{snippet:particles}}
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="ion-footer">
+  <div class="ion-footer__grid">
+    <div class="ion-footer__brand">
+      <div class="ion-footer__logo"><span class="ion-sidebar__logo">{{logo}}</span>Ion</div>
+      <p>Voice agents that answer, book and route every call.</p>
+    </div>
+    <div class="ion-footer__cols">
+      <div class="ion-footer__col"><h3>Product</h3><ul><li><a class="ion-link" href="#voices">Voices</a></li><li><a class="ion-link" href="#insights">Insights</a></li><li><a class="ion-link" href="#pricing">Pricing</a></li></ul></div>
+      <div class="ion-footer__col"><h3>Company</h3><ul><li><a class="ion-link" href="#">About</a></li><li><a class="ion-link" href="#">Privacy</a></li><li><a class="ion-link" href="#">Terms</a></li></ul></div>
+    </div>
+  </div>
+  <div class="ion-footer__bottom"><p>© 2026 Ion Labs. A demo site built with Ion.</p></div>
+</footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.71.0/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../ion/ion.js"></script>
+<script src="../ion/ion-charts.js"></script>
+<script src="../ion/ion-voice.js"></script>
+<script>
+  /* Demo: the hero waveform shows Ion "thinking" while the hero is in view */
+  const heroWave = document.getElementById('hero-wave');
+  new IntersectionObserver(([e]) => heroWave.waveform && heroWave.waveform.process(e.isIntersecting)).observe(heroWave);
+</script>
+</body>
+</html>

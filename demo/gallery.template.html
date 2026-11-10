@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ion Components</title>
+  <!-- GENERATED from demo/gallery.template.html + snippets/ by scripts/build.py. Do not edit. -->
+  <script src="../ion/ion-mode.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <link rel="stylesheet" href="../ion/ion.css">
+  <style>
+    /* Gallery chrome only (g-*): not part of Ion */
+    .g-main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 32px 20px 120px; }
+    @media (min-width: 1024px) { .g-main { padding: 40px 40px 120px; } }
+    .g-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-bottom: 28px; border-bottom: 1px solid var(--color-border); }
+    .g-intro h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+    .g-intro p { margin: 10px 0 0; color: var(--color-text-muted); }
+    .g-group { padding-top: 56px; scroll-margin-top: 72px; }
+    .g-group__title { display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+    .g-group__count { font: 500 11px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--color-text-muted); -webkit-text-stroke: 0; }
+    /* compact cards inside tiles: natural height, tighter padding */
+    .g-tile__stage > .ion-box, .g-tile__stage > .ion-panel { height: auto; align-self: center; }
+    .g-tile__stage .ion-panel .ion-box__inner { padding: 20px; }
+    .g-stage--donut, .g-stage--line-chart, .g-stage--bar-chart, .g-stage--bar-grouped { padding: 8px; }
+    .g-stage--donut .ion-panel .ion-box__inner { padding: 16px; }
+    .g-tile__stage .ion-box__text { margin-top: 8px; }
+    .g-grid { display: grid; grid-template-columns: 1fr; grid-auto-flow: dense; gap: 14px; }
+    @media (min-width: 720px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-tile--l, .g-tile--xl { grid-column: span 2; } }
+    @media (min-width: 1180px) { .g-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } .g-tile--s { grid-column: span 2; } .g-tile--m { grid-column: span 3; } .g-tile--l { grid-column: span 4; } .g-tile--xl { grid-column: span 6; } }
+    .g-tile { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: rgba(var(--fg-rgb), .015); scroll-margin-top: 80px; }
+    .g-tile:target { border-color: rgba(59, 130, 246, .5); box-shadow: 0 0 0 1px rgba(59, 130, 246, .3); }
+    .g-tile__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px 0; }
+    .g-tile__head h3 { margin: 0; font: 600 15px/1.3 var(--font-sans); font-stretch: 100%; letter-spacing: -.01em; color: var(--color-text); -webkit-text-stroke: 0; }
+    .g-tile__head p { margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: var(--color-text-muted); }
+    .g-copy { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; height: 28px; padding: 0 8px; border: 1px solid var(--color-border); border-radius: 8px; background: transparent; color: var(--color-text-muted); font: 500 10px/1 var(--font-mono); letter-spacing: .04em; cursor: pointer; transition: color var(--dur-1), background-color var(--dur-1), transform var(--dur-1); }
+    .g-copy:hover { color: var(--color-text); background: var(--color-hover); }
+    .g-copy:active { transform: scale(.97); }
+    .g-copy svg { width: 14px; height: 14px; stroke-width: 2; }
+    .g-copy span { display: none; }
+    @media (min-width: 1180px) { .g-tile--l .g-copy span, .g-tile--xl .g-copy span { display: inline; } }
+    .g-copy.is-done { color: var(--color-success); border-color: currentColor; }
+    .g-tile__stage { position: relative; isolation: isolate; overflow: hidden; display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; min-height: 150px; margin: 12px; padding: 20px; border-radius: calc(var(--radius-lg) - 6px); background: var(--color-bg); }
+    .g-tile__stage > .ion-panel, .g-tile__stage > .ion-box, .g-tile__stage > .ion-bento, .g-tile__stage > .ion-stack, .g-tile__stage > [data-pricing], .g-tile__stage > .ion-langs, .g-tile__stage > [data-tracks], .g-tile__stage > [data-waveform], .g-tile__stage > .ion-frame-wrap { width: 100%; }
+    .g-tile__stage .ion-bento, .g-tile__stage .ion-langs, .g-tile__stage .ion-pricing { margin-top: 0; padding-top: 0; }
+    /* compact sizing inside tiles */
+    .g-stage--sidebar { padding: 0; }
+    .g-stage--sidebar .ion-shell--framed { height: 440px; border: 0; border-radius: 0; }
+    .g-stage--orbits, .g-stage--ripple, .g-stage--particles, .g-stage--hairline { padding: 0; }
+    .g-stage--orbits { height: 300px; }
+    .g-stage--orbits .ion-orbits { display: flex; inset: auto; top: 50%; left: 50%; width: 1100px; height: 1100px; min-height: 0; transform: translate(-50%, -50%) scale(.42); }
+    .g-stage--ripple { height: 340px; }
+    .g-stage--ripple .ion-integrations__stage { display: flex; height: 100%; }
+    .g-stage--ripple .ion-ripple-stage { height: 100%; }
+    .g-stage--particles .ion-cta { width: 100%; margin: 0; border: 0; border-radius: 0; padding: 48px 24px; }
+    .g-stage--hairline .ion-logos { margin: 0; padding: 32px 16px; }
+    .g-stage--hairline .ion-logos__title { font-size: 1.5rem; }
+    .g-stage--hairline .ion-logos__row { padding-top: 24px; gap: 16px 24px; }
+    .g-stage--glow-frame .ion-frame { margin-top: 0; }
+    .g-stage--day-picker, .g-stage--date-field { min-height: 380px; align-items: flex-start; }
+    .g-stage--voice-picker { min-height: 340px; align-items: flex-start; }
+    .g-stage--date-field > div, .g-stage--voice-picker > div { width: 100%; max-width: 320px; }
+    .g-stage--recorder > .ion-stack { width: 100%; }
+    .g-stage--pricing .ion-pricing { gap: 16px; }
+    .g-stage--lang-grid .ion-langs { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .g-stage--lang-grid .ion-lang__name { font-size: 1rem; }
+    .g-stage--link-columns .ion-footer__cols { margin: 0; }
+    .g-stage--gradient-pill > div { width: 100%; }
+    .g-stage--waveform { flex-direction: column; }
+    .g-wave-ctl { flex-wrap: wrap; justify-content: center; }
+    .g-stage--reveal .ion-actions { gap: 24px; }
+  </style>
+</head>
+<body>
+<div class="ion-shell" data-sidebar-shell data-scrollspy>
+  <aside class="ion-sidebar" data-sidebar aria-label="Ion">
+    <div class="ion-sidebar__panel">
+      <div class="ion-sidebar__header">
+        <div class="ion-sidebar__brand">
+          <span class="ion-sidebar__logo">{{logo}}</span>
+          <span class="ion-sidebar__brand-name">Ion</span>
+          <button class="ion-sidebar__close" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <nav class="ion-sidebar__content" aria-label="Gallery">
+        <div class="ion-sidebar__group">
+          <ul class="ion-sidebar__menu">
+            <li><a class="ion-sidebar__item" href="#top" aria-current="page"><span class="ion-sidebar__icon"><i data-lucide="blocks"></i></span><span class="ion-sidebar__label">Components</span></a></li>
+            <li><a class="ion-sidebar__item" href="site.html"><span class="ion-sidebar__icon"><i data-lucide="app-window"></i></span><span class="ion-sidebar__label">Example site</span></a></li>
+          </ul>
+        </div>
+        <div class="ion-sidebar__group">
+          <div class="ion-sidebar__group-label">Library</div>
+          <ul class="ion-sidebar__menu">
+{{nav}}
+          </ul>
+        </div>
+      </nav>
+      <div class="ion-sidebar__footer">
+        <div class="ion-sidebar__mode"><button data-theme-toggle></button><span>Light / dark</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="ion-shell__inset">
+    <header class="ion-shell__header ion-shell__header--sticky">
+      <button class="ion-shell__trigger" type="button" data-sidebar-trigger aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+      <span class="ion-shell__divider"></span>
+      <p class="ion-shell__title" data-sidebar-title>Components</p>
+      <div class="ion-shell__end"><span class="ion-kbd" data-sidebar-shortcut>Ctrl+B</span><div data-theme-select aria-label="Color mode"></div></div>
+    </header>
+    <main class="g-main" id="top">
+      <header class="g-intro">
+        <div>
+          <h1>Ion <span class="ion-accent">components</span></h1>
+          <p>{{count}} components, light and dark. Copy any tile's HTML; agents read the same files from <code>snippets/</code>.</p>
+        </div>
+        <a class="ion-btn ion-btn--ghost ion-btn--sm" href="site.html">Example site <i data-lucide="arrow-right" class="ion-btn__arrow"></i></a>
+      </header>
+{{tiles}}
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.71.0/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../ion/ion.js"></script>
+<script src="../ion/ion-charts.js"></script>
+<script src="../ion/ion-calendar.js"></script>
+<script src="../ion/ion-voice.js"></script>
+<script>
+  /* Gallery only: copy buttons + waveform demo controls */
+  const SRC = {{sources}};
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.g-copy');
+    if (b) {
+      navigator.clipboard.writeText(SRC[b.dataset.src]).then(() => { b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1200); });
+      return;
+    }
+    const w = e.target.closest('[data-wave]');
+    if (!w) return;
+    const wave = document.getElementById('ion-wave').waveform, on = w.dataset.on = w.dataset.on ? '' : '1';
+    if (w.dataset.wave === 'listen') { on ? wave.listen() : wave.stop(); w.textContent = on ? 'Stop listening' : 'Listen to mic'; }
+    if (w.dataset.wave === 'process') { wave.process(!!on); w.textContent = on ? 'Stop processing' : 'Processing'; }
+    if (w.dataset.wave === 'mode') { const m = on ? 'static' : 'scrolling'; wave.mode(m); w.textContent = 'Mode: ' + m; }
+  });
+</script>
+</body>
+</html>
