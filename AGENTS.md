@@ -20,6 +20,7 @@ Ion is a dark-first UI kit (light mode included) built for AI agents to reuse as
   <script src="ion/ion-charts.js"></script>     <!-- only with charts:  Ion.charts.init(root) -->
   <script src="ion/ion-calendar.js"></script>   <!-- only with dates:   Ion.calendar.init(root) -->
   <script src="ion/ion-voice.js"></script>      <!-- only with audio:   Ion.voice.init(root) -->
+  <script src="ion/ion-ai.js"></script>         <!-- only with AI chat: Ion.ai.init(root) -->
 </body>
 ```
 Run `lucide.createIcons()` before `ion.js`. Non-HTML stacks: `ion/tokens.json` (all values, both modes); Tailwind v3.4+: `presets: [require('./ion/tailwind.preset.js')]` (colors map to the CSS variables, so they follow the mode).
@@ -42,6 +43,12 @@ Run `lucide.createIcons()` before `ion.js`. Non-HTML stacks: `ion/tokens.json` (
 | `segmented` · `toggle` · `badge` | 2–5 options · binary setting · announcement pill | ion.js |
 | `day-picker` · `date-field` · `range-calendar` | All date input (never `<input type="date">`) | ion-calendar.js |
 | `recorder` · `waveform` · `voice-picker` · `track-chooser` | Audio capture, levels, voice choice, playback | ion-voice.js |
+| `assistant` | Empty state of an AI chat: blue orb, composer, Image / Document / Audio ideas | ion.js + ion-ai.js |
+| `prompt-box` | Every chat input (attach, Search / Think / Canvas, voice message, send) | ion-ai.js |
+| `ai-loader` · `flux-loader` | AI is generating (indeterminate) · progress with named phases (determinate) | ion.js |
+| `file-upload` | Every file upload: bare cloud dropzone (fills blue on hover) + queue | ion.js |
+| `google-signin` | **The sign-in and sign-up screen**: one Continue with Google button, no email or password (its full-color G is the only non-Lucide mark allowed) | ion.js |
+| `profile-menu` | Account card docked bottom-right; its menu opens upward | ion.js |
 | `pricing` | Plans; exactly one featured (blue) | ion.js |
 | `lang-grid` · `link-columns` | Short lists with code chips · footers | – |
 | `orbits` · `glow-frame` · `ripple` · `gradient-pill` · `hairline` · `particles` | Hero rings · product frame · integrations hub · soft glow · logo strip · closing CTA | ion.js (particles) |
@@ -68,7 +75,7 @@ Page skeleton: `demo/site.template.html` (sidebar shell → `main.ion-page` › 
 
 **Motion.** `--ease-spring` (glides), `--ease-out` (entrances); `--dur-1/2/3` = .15/.25/.42s; reduced motion zeroes them. Selection is one indicator that glides between targets; hover is a pill that fades in then glides. New components use `Ion.motion`: `track(container, activeSelector, cls)`, `hoverPill(container, itemSelector)`, `glide(el, target, container)`, `swap(el, text)`, `enter(el)`. Everything clickable gets `scale(.97)` on press. Animate only `transform`, `opacity`, `filter`; batch reads before writes in one rAF; `will-change` only on moving elements; continuous animations pause off-screen.
 
-**Loading.** Inline spinner SVGs from `ion/spinners/` (an `<img>` loses `currentColor`). Busy buttons: `aria-busy="true"` + `--sm` spinner before the label. One spinner per job: `90-ring-with-bg` buttons · `180-ring` inline · `ring-resize` page · `3-dots-fade` thinking · `bars-scale-fade` charts · `blocks-shuffle-3` tables · `pulse-rings-multiple` live · `dot-revolve` background jobs.
+**Loading.** Inline spinner SVGs from `ion/spinners/` (an `<img>` loses `currentColor`). Busy buttons: `aria-busy="true"` + `--sm` spinner before the label. One spinner per job: `90-ring-with-bg` buttons · `180-ring` inline · `ring-resize` page · `3-dots-fade` thinking · `bars-scale-fade` charts · `blocks-shuffle-3` tables · `pulse-rings-multiple` live · `dot-revolve` background jobs. AI generating: `ai-loader`; known progress: `flux-loader`.
 
 ## JS API and events
 
@@ -86,6 +93,12 @@ Page skeleton: `demo/site.template.html` (sidebar shell → `main.ion-page` › 
 | Waveform | `[data-waveform]` `data-mode="static\|scrolling"`, `data-height`, `data-source="#recorder"` · `el.waveform.listen(stream\|analyser\|none=mic)`, `.stop()`, `.process(bool)`, `.mode(m)` |
 | Voice picker | JSON `{voices:[{id,name,labels:{accent,gender,age},sample,speech:{pitch,rate,lang},previewUrl?}],value,name}` → `voicechange` {id, voice}. Preview = `previewUrl` audio, else the browser speaks `sample` |
 | Track chooser | JSON `{label,current,tracks:[{title,src,duration}]}`, `data-recordings="#recorder"` → `trackchange`, `trackplay`, `trackpause`; `el.tracks.add / select / play / pause`. `synth` tracks are demo-only |
+| AI loader | `.ion-ai-loader[role=status]` › `.ion-ai-loader__text` (split into letters; `--sm` / `--lg`). New text: set it, then `Ion.init(loader)` |
+| Flux loader | `[data-flux]` `data-value`, `data-phases="0:uploading, 40:processing, …"`, `data-label`, `data-demo` → `fluxphase` {label, value}; `el.flux.set(0–100)` |
+| File upload | `[data-upload]` `data-max-files`, `data-max-size` (MB), `data-demo`, JSON `{items:[{name,size,type,progress,status,error}]}` → `uploadadd` {items} (each has `.file`), `uploadremove`, `uploadretry`; `el.upload.progress(id, pct) / done(id) / fail(id, msg) / remove(id) / add(files)` |
+| Profile menu | `[data-profile]` › `.ion-profile__trigger[aria-controls]` + `.ion-profile__menu[role=menu]` › `.ion-profile__item` (`--danger` for Sign out). `.ion-profile--dock` = fixed bottom-right, opens up; `.ion-profile--down` opens below → `profileselect` {label, item}; `el.profile.open / close / toggle` |
+| Prompt box (`ion-ai.js`) | `[data-prompt]` modes `.ion-prompt__mode[data-mode][data-placeholder]` (one at a time) → `promptsend` {message, files, mode, voice?: {blob, url, duration}}, `promptstop`; `el.prompt.busy(bool) / clear() / mode(name)` |
+| Assistant (`ion-ai.js`) | `[data-assistant]` chips `[data-tool]`, categories `[data-cat]` ↔ `ul.ion-assistant__list[data-cat]`; mic dictates where speech recognition exists (hidden otherwise) → `assistantsend` {message, files, tools, category}; `el.assistant.busy(bool)` (orb animates) `/ set(text) / clear()` |
 
 Only one audio source plays at a time across all voice components. Ask for the mic only on a user click (built in).
 
@@ -116,6 +129,7 @@ Series colors come from the fixed palette in order (dark `#3b82f6 #5eead4 #64748
 | `--color-accent-text` | `#60a5fa` | `#2563eb` | Blue as text/icon |
 | `--color-hover` | white 7% | ink 5% | Hover pill |
 | `--color-success` | `#22c55e` | `#16a34a` | Positive deltas |
+| `--color-danger` | `#f87171` | `#dc2626` | Errors, Sign out |
 | `--glow-from` → `--glow-to` | `#38bdf8` → `#3b82f6` | same | Card rim glow |
 | `--color-hero` | `#8A8A8A` | `#8A8A8A` | Brand color: placeholder, pending |
 

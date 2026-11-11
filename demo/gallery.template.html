@@ -70,6 +70,13 @@
     .g-stage--waveform { flex-direction: column; }
     .g-wave-ctl { flex-wrap: wrap; justify-content: center; }
     .g-stage--reveal .ion-actions { gap: 24px; }
+    .g-stage--assistant { padding-top: 48px; padding-bottom: 48px; }
+    .g-stage--prompt-box > .ion-prompt { max-width: 520px; }
+    .g-stage--ai-loader { min-height: 300px; background: radial-gradient(60% 70% at 50% 40%, rgba(59, 130, 246, .12), transparent 70%); }
+    .g-stage--file-upload > .ion-box { max-width: 460px; }
+    .g-stage--profile-menu { position: relative; min-height: 440px; }
+    .g-stage--profile-menu .ion-profile--dock { position: absolute; }
+    .g-stage--flux-loader { min-height: 220px; }
   </style>
 </head>
 <body>
@@ -129,6 +136,7 @@
 <script src="../ion/ion-charts.js"></script>
 <script src="../ion/ion-calendar.js"></script>
 <script src="../ion/ion-voice.js"></script>
+<script src="../ion/ion-ai.js"></script>
 <script>
   /* Gallery only: copy buttons + waveform demo controls */
   const SRC = {{sources}};

@@ -18,7 +18,7 @@ To use it, tell your agent something like: *"Use the Ion kit in `./ion` and `./s
 
 ## What's inside
 
-| Gallery: 38 components, each with a copy button | Collapsed sidebar with hover cards |
+| Gallery: 45 components, each with a copy button | Collapsed sidebar with hover cards |
 |---|---|
 | ![Component gallery](docs/screenshots/gallery-dark.png) | ![Sidebar rail flyout](docs/screenshots/sidebar-rail-flyout.png) |
 | Controls: buttons, glow button, theme toggle, secret reveal | Charts: dithered line, bar and donut, each with a table view |
@@ -32,7 +32,7 @@ The example site builds a full product page from the same snippets:
 |---|---|
 | ![Insights section](docs/screenshots/site-insights-dark.png) | ![Voices section](docs/screenshots/site-voices-dark.png) |
 
-Components: sidebar navbar · glow box · bento grid · data panel · table · stat · paginated table · pagination · line / bar / grouped bar / donut charts · buttons · glow button · blind-pull theme toggle · secret reveal (OTP, API keys) · segmented control · toggle · badge · range calendar · day picker · date field · audio recorder · waveform · voice picker · track chooser · pricing · icon list · link columns · orbit rings · glow frame · ripple hub · gradient pill · logo strip · particles CTA · spinners · loading states · scroll reveal.
+Components: sidebar navbar · glow box · bento grid · data panel · table · stat · paginated table · pagination · line / bar / grouped bar / donut charts · buttons · glow button · blind-pull theme toggle · secret reveal (OTP, API keys) · segmented control · toggle · badge · range calendar · day picker · date field · audio recorder · waveform · voice picker · track chooser · pricing · icon list · link columns · orbit rings · glow frame · ripple hub · gradient pill · logo strip · particles CTA · spinners · loading states · scroll reveal · AI assistant · prompt box · AI loader · flux progress loader · file upload · Google sign-in · profile menu.
 
 ## Use it in a project
 
@@ -54,7 +54,7 @@ Then open `http://localhost:8000/demo/` for the gallery or `http://localhost:800
 ```
 AGENTS.md          the agent reference (start here)
 ion/               the runtime to copy: ion.css, ion-mode.js, ion.js,
-                   ion-charts.js, ion-calendar.js, ion-voice.js, spinners/, logo.svg,
+                   ion-charts.js, ion-calendar.js, ion-voice.js, ion-ai.js, spinners/, logo.svg,
                    tokens.json, tailwind.preset.js
 snippets/          one HTML file per component (source of truth)
 demo/              gallery (index.html) and example site (site.html), generated

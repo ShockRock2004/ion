@@ -1,0 +1,17 @@
+<!-- Ion · Profile menu · ion.js. Account card docked bottom-right of the screen (.ion-profile--dock); its menu opens UPWARD. Add .ion-profile--down to open below. Listen for profileselect {label, item}. -->
+<div class="ion-profile ion-profile--dock" data-profile>
+  <button class="ion-profile__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ion-profile-menu">
+    <span class="ion-profile__who"><b>Maya Reyes</b><small>maya@northpine.dental</small></span>
+    <span class="ion-profile__avatar">MR</span>
+    <span class="ion-profile__chev"><i data-lucide="chevron-up"></i></span>
+  </button>
+  <div class="ion-profile__menu" id="ion-profile-menu" role="menu" aria-label="Account" hidden>
+    <a class="ion-profile__item" role="menuitem" href="#"><i data-lucide="user-round"></i><span>Profile</span></a>
+    <a class="ion-profile__item" role="menuitem" href="#"><i data-lucide="sparkles"></i><span>Model</span><span class="ion-profile__tag">Ion Voice 2</span></a>
+    <a class="ion-profile__item" role="menuitem" href="#"><i data-lucide="credit-card"></i><span>Subscription</span><span class="ion-profile__tag ion-profile__tag--pro">PRO</span></a>
+    <a class="ion-profile__item" role="menuitem" href="#"><i data-lucide="settings"></i><span>Settings</span></a>
+    <a class="ion-profile__item" role="menuitem" href="#"><i data-lucide="file-text"></i><span>Terms &amp; policies</span></a>
+    <div class="ion-profile__sep" role="separator"></div>
+    <button class="ion-profile__item ion-profile__item--danger" role="menuitem" type="button"><i data-lucide="log-out"></i><span>Sign out</span></button>
+  </div>
+</div>

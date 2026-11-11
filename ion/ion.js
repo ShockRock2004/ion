@@ -10,6 +10,10 @@
      7. Paginated table                                 → [data-pagination][data-target]
      8. Sidebar (navbar)                                → [data-sidebar-shell]
      9. Secret reveal                                   → [data-secret]
+    10. AI loader                                       → .ion-ai-loader
+    11. Flux loader                                     → [data-flux]
+    12. File upload                                     → [data-upload]
+    13. Profile menu                                    → [data-profile]
    Load once at the end of <body>:  <script src="ion/ion.js"></script>
    Re-run on injected markup:        Ion.init(root)
    ========================================================================== */
@@ -122,7 +126,7 @@
   function pauseOffscreen(root) {
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-paused", !e.isIntersecting)), { rootMargin: "120px" });
-    root.querySelectorAll(".ion-orbits, .ion-ripple, .ion-cta__blob, .ion-badge, .ion-frame, .ion-spinner").forEach(el => io.observe(el));
+    root.querySelectorAll(".ion-orbits, .ion-ripple, .ion-cta__blob, .ion-badge, .ion-frame, .ion-spinner, .ion-ai-loader, .ion-flux, .ion-orb, .ion-prompt").forEach(el => io.observe(el));
   }
 
 
@@ -760,6 +764,291 @@
     });
   }
 
+  /* 10. AI loader -------------------------------------------------------------
+     <div class="ion-ai-loader" role="status"><span class="ion-ai-loader__text">Generating</span></div>
+     Splits the label into letters for the staggered pulse; the sphere itself is CSS.
+     To change the text later: set .ion-ai-loader__text's textContent, then Ion.init(loader). */
+  function initAiLoaders(root) {
+    root.querySelectorAll(".ion-ai-loader__text").forEach(t => {
+      const text = t.textContent.trim();
+      if (t.dataset.split === text) return;
+      const host = t.closest(".ion-ai-loader");
+      if (host) host.setAttribute("aria-label", text);
+      t.setAttribute("aria-hidden", "true"); t.textContent = ""; t.dataset.split = text;
+      [...text].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; s.style.setProperty("--i", i); t.appendChild(s); });
+    });
+  }
+
+  /* 11. Flux loader -----------------------------------------------------------
+     <div data-flux data-value="40" data-phases="0:uploading, 40:processing, 75:finalizing, 100:complete" data-label="Upload"></div>
+     A glowing progress bar; when the value crosses a phase, the new label flies in letter by letter.
+     • API: el.flux.set(0–100) · el.flux.value()   • Event: "fluxphase" {label, value}
+     • data-demo loops simulated progress (previews only). */
+  const FLUX_PHASES = "0:uploading, 40:processing, 75:finalizing, 100:complete";
+  function initFlux(root) {
+    root.querySelectorAll("[data-flux]").forEach(host => {
+      if (host.flux) return;
+      const phases = (host.dataset.phases || FLUX_PHASES).split(",").map(x => {
+        const i = x.indexOf(":"); return { at: parseFloat(x.slice(0, i)), label: x.slice(i + 1).trim() };
+      }).sort((a, b) => a.at - b.at);
+      host.classList.add("ion-flux");
+      host.innerHTML = '<div class="ion-flux__label" aria-hidden="true"></div><div class="ion-flux__track"><div class="ion-flux__clip"><div class="ion-flux__fill"></div></div><div class="ion-flux__spark"></div></div>';
+      host.setAttribute("role", "progressbar"); host.setAttribute("aria-valuemin", "0"); host.setAttribute("aria-valuemax", "100");
+      if (!host.hasAttribute("aria-label")) host.setAttribute("aria-label", host.dataset.label || "Progress");
+      const label = host.querySelector(".ion-flux__label");
+      let value = -1, phase = null, seq = 0;
+      const phaseFor = v => phases.reduce((p, x) => (v >= x.at ? x : p), phases[0]);
+      const write = text => {
+        const my = ++seq;
+        const put = () => {
+          if (my !== seq) return;
+          label.textContent = "";
+          [...text].forEach((ch, i) => {
+            const s = document.createElement("span"); s.textContent = ch; label.appendChild(s);
+            if (!reduceMotion.matches && s.animate) s.animate([{ opacity: 0, transform: "translate(10px, 6px) scale(.85)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 520, delay: i * 38, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" });
+          });
+        };
+        if (!label.firstChild || reduceMotion.matches || !label.animate) { put(); return; }
+        const out = label.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translateY(-6px)", filter: "blur(6px)" }], { duration: 180, easing: "ease-in", fill: "forwards" });
+        const next = () => { put(); out.cancel(); };
+        out.finished.then(next, next);
+      };
+      const set = v => {
+        v = Math.max(0, Math.min(100, +v || 0));
+        if (v === value) return;
+        value = v;
+        host.style.setProperty("--p", v + "%"); host.style.setProperty("--pf", v / 100);
+        host.classList.toggle("is-empty", v <= 0); host.classList.toggle("is-done", v >= 100);
+        host.setAttribute("aria-valuenow", String(Math.round(v)));
+        const p = phaseFor(v);
+        if (p !== phase) {
+          phase = p; write(p.label); host.setAttribute("aria-valuetext", p.label);
+          host.dispatchEvent(new CustomEvent("fluxphase", { bubbles: true, detail: { label: p.label, value: v } }));
+        }
+      };
+      host.flux = { set, value: () => value };
+      set(host.dataset.value || 0);
+      if (host.hasAttribute("data-demo")) {
+        let hold = 0;
+        setInterval(() => {
+          if (document.hidden || host.classList.contains("is-paused")) return;
+          if (value >= 100) { if (++hold > 6) { hold = 0; set(0); } return; }
+          set(value + 2);
+        }, 200);
+      }
+    });
+  }
+
+  /* 12. File upload -----------------------------------------------------------
+     [data-upload] › label.ion-upload__drop (with input[type=file]) + ul.ion-upload__list
+       (+ [data-upload-count], + optional <script type="application/json">{"items":[…]}</script>)
+     items: {id, name, size (bytes), type, progress (0–100), status: "uploading"|"success"|"error", error}
+     • data-max-files, data-max-size (MB). Drop files on the zone or browse.
+     • Events: "uploadadd" {items} (start uploads here; items[i].file is the File),
+       "uploadremove" {item}, "uploadretry" {item}
+     • API: el.upload.progress(id, pct) · .done(id) · .fail(id, message) · .remove(id) · .add(files) · .items()
+     • data-demo simulates the transfer (previews only). */
+  const icon = d => '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+  const FILE_PAGE = '<path d="M14 2v5a1 1 0 0 0 1 1h5"/>';
+  const FILE_BODY = '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>';
+  const FILE_ICONS = {
+    file: icon(FILE_BODY + FILE_PAGE),
+    archive: icon('<path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5"/>' + FILE_PAGE + '<path d="M8 12v-1"/><path d="M8 18v-2"/><path d="M8 7V6"/><circle cx="8" cy="20" r="2"/>'),
+    video: icon(FILE_BODY + FILE_PAGE + '<path d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z"/>'),
+    image: icon(FILE_BODY + FILE_PAGE + '<circle cx="10" cy="12" r="2"/><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/>'),
+    audio: icon('<path d="M4 6.835V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-.343"/>' + FILE_PAGE + '<path d="M2 19a2 2 0 0 1 4 0v1a2 2 0 0 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 0 1-4 0v-1a2 2 0 0 1 4 0"/>'),
+    text: icon(FILE_BODY + FILE_PAGE + '<path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>')
+  };
+  const UI_ICONS = {
+    ok: icon('<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>'),
+    alert: icon('<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>'),
+    retry: icon('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+    x: icon('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')
+  };
+  function fileKind(it) {
+    const t = (it.type || "") + " " + it.name;
+    if (/zip|rar|7z|tar|gzip|\.gz\b/i.test(t)) return "archive";
+    if (/video|\.(mov|mp4|webm|mkv)\b/i.test(t)) return "video";
+    if (/image|\.(png|jpe?g|gif|webp|svg|avif)\b/i.test(t)) return "image";
+    if (/audio|\.(mp3|wav|m4a|ogg|flac)\b/i.test(t)) return "audio";
+    if (/pdf|text|word|document|\.(txt|md|rtf|docx?)\b/i.test(t)) return "text";
+    return "file";
+  }
+  function fileSize(b) {
+    const u = ["B", "KB", "MB", "GB"]; let i = 0; b = +b || 0;
+    while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+    return (i && b < 10 ? b.toFixed(1) : Math.round(b)) + " " + u[i];
+  }
+  let uploadSeq = 0;
+  function initUploads(root) {
+    root.querySelectorAll("[data-upload]").forEach(host => {
+      if (host.upload) return;
+      const o = host.dataset, demo = host.hasAttribute("data-demo");
+      const drop = host.querySelector(".ion-upload__drop"), input = host.querySelector('input[type="file"]');
+      let list = host.querySelector(".ion-upload__list");
+      if (!list) { list = document.createElement("ul"); list.className = "ion-upload__list"; host.appendChild(list); }
+      const count = host.querySelector("[data-upload-count]");
+      const live = document.createElement("span"); live.className = "ion-sr-only"; live.setAttribute("aria-live", "polite"); host.appendChild(live);
+      const cfg = host.querySelector('script[type="application/json"]');
+      const items = [], timers = new Map();
+      const find = id => items.find(i => i.id === id);
+      const fire = (name, detail) => host.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+      const recount = () => {
+        if (!count) return;
+        const ready = items.filter(i => i.status === "success").length;
+        swap(count, items.length ? `${ready} of ${items.length} ${items.length === 1 ? "file" : "files"} ready` : "No files yet");
+      };
+      const paint = it => {
+        const li = it.el, $ = s => li.querySelector(s);
+        li.dataset.status = it.status;
+        $(".ion-upload__meta").innerHTML = "";
+        $(".ion-upload__meta").textContent = `${(it.name.split(".").pop() || "").toUpperCase()} · ${fileSize(it.size)}`;
+        if (it.status === "error") { const em = document.createElement("em"); em.textContent = " · " + (it.error || "Upload failed"); $(".ion-upload__meta").appendChild(em); }
+        $(".ion-upload__pct").textContent = it.status === "uploading" ? Math.floor(it.progress) + "%" : "";
+        $(".ion-upload__state").innerHTML = it.status === "success" ? UI_ICONS.ok : it.status === "error" ? UI_ICONS.alert : "";
+        $(".ion-upload__state").setAttribute("aria-label", it.status === "success" ? "Uploaded" : it.status === "error" ? "Failed" : "Uploading");
+        $("[data-retry]").hidden = it.status !== "error";
+        $(".ion-upload__bar span").style.setProperty("--p", (it.status === "success" ? 100 : it.progress) + "%");
+        recount();
+      };
+      const build = it => {
+        const li = document.createElement("li");
+        li.className = "ion-upload__item";
+        li.innerHTML = `<span class="ion-upload__icon">${FILE_ICONS[fileKind(it)]}</span><div class="ion-upload__body"><div class="ion-upload__row"><span class="ion-upload__name"></span><span class="ion-upload__actions"><span class="ion-upload__pct"></span><span class="ion-upload__state" role="img"></span><button class="ion-upload__act" type="button" data-retry hidden>${UI_ICONS.retry}</button><button class="ion-upload__act" type="button" data-remove>${UI_ICONS.x}</button></span></div><span class="ion-upload__meta"></span><div class="ion-upload__bar" aria-hidden="true"><span></span></div></div>`;
+        li.querySelector(".ion-upload__name").textContent = it.name;
+        li.querySelector(".ion-upload__name").title = it.name;
+        li.querySelector("[data-retry]").setAttribute("aria-label", "Retry " + it.name);
+        li.querySelector("[data-remove]").setAttribute("aria-label", "Remove " + it.name);
+        it.el = li; list.appendChild(li); paint(it);
+        return li;
+      };
+      const stopSim = id => { clearInterval(timers.get(id)); timers.delete(id); };
+      const simulate = it => {
+        stopSim(it.id);
+        timers.set(it.id, setInterval(() => {
+          if (it.status !== "uploading") return stopSim(it.id);
+          api.progress(it.id, Math.min(100, it.progress + 7 + Math.random() * 12));
+        }, 520));
+      };
+      const api = {
+        items: () => items.map(({ el, ...rest }) => rest),
+        progress(id, pct) {
+          const it = find(id); if (!it) return;
+          it.progress = Math.max(0, Math.min(100, +pct || 0)); it.status = "uploading";
+          if (it.progress >= 100) { api.done(id); return; }
+          paint(it);
+        },
+        done(id) { const it = find(id); if (!it) return; stopSim(id); it.progress = 100; it.status = "success"; paint(it); live.textContent = it.name + " uploaded."; },
+        fail(id, message) { const it = find(id); if (!it) return; stopSim(id); it.status = "error"; it.error = message || "Upload failed"; paint(it); live.textContent = it.name + " failed: " + it.error; },
+        remove(id) {
+          const i = items.findIndex(x => x.id === id); if (i < 0) return;
+          const [it] = items.splice(i, 1); stopSim(id); recount();
+          fire("uploadremove", { item: { ...it, el: undefined } });
+          const li = it.el;
+          if (reduceMotion.matches || !li.animate) { li.remove(); return; }
+          li.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translateX(12px)", filter: "blur(4px)" }], { duration: 200, easing: "ease-in", fill: "forwards" }).finished.then(() => li.remove(), () => li.remove());
+        },
+        add(files) {
+          const room = Math.max(0, (+o.maxFiles || Infinity) - items.length);
+          const added = [...files].slice(0, room).map(f => {
+            const it = { id: "f" + (++uploadSeq), name: f.name, size: f.size, type: f.type, progress: 0, status: "uploading", file: f };
+            if (o.maxSize && f.size > +o.maxSize * 1048576) { it.status = "error"; it.error = `Over ${o.maxSize} MB`; }
+            items.push(it); enter(build(it));
+            return it;
+          });
+          if (files.length > room) live.textContent = `Only ${o.maxFiles} files allowed.`;
+          if (!added.length) return [];
+          fire("uploadadd", { items: added.map(({ el, ...rest }) => rest) });
+          if (demo) added.filter(i => i.status === "uploading").forEach(simulate);
+          return added;
+        }
+      };
+      host.upload = api;
+      if (cfg) {
+        try {
+          (JSON.parse(cfg.textContent).items || []).forEach(x => {
+            const it = { id: x.id || "f" + (++uploadSeq), name: x.name, size: x.size, type: x.type, progress: x.progress || 0, status: x.status || "uploading", error: x.error };
+            items.push(it); build(it);
+            if (demo && it.status === "uploading") simulate(it);
+          });
+        } catch (e) { /* bad JSON: start empty */ }
+      }
+      recount();
+      if (input) input.addEventListener("change", () => { if (input.files.length) api.add(input.files); input.value = ""; });
+      if (drop) {
+        let depth = 0;
+        drop.addEventListener("dragenter", e => { e.preventDefault(); depth++; drop.classList.add("is-drag"); });
+        drop.addEventListener("dragover", e => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+        drop.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; drop.classList.remove("is-drag"); } });
+        drop.addEventListener("drop", e => { e.preventDefault(); depth = 0; drop.classList.remove("is-drag"); if (e.dataTransfer.files.length) api.add(e.dataTransfer.files); });
+      }
+      list.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        const li = b.closest(".ion-upload__item"), it = items.find(x => x.el === li); if (!it) return;
+        if (b.hasAttribute("data-remove")) api.remove(it.id);
+        if (b.hasAttribute("data-retry")) {
+          it.status = "uploading"; it.error = ""; paint(it); live.textContent = "Retrying " + it.name;
+          fire("uploadretry", { item: { ...it, el: undefined } });
+          if (demo) simulate(it);
+        }
+      });
+    });
+  }
+
+  /* 13. Profile menu ----------------------------------------------------------
+     [data-profile] › button.ion-profile__trigger[aria-controls] + .ion-profile__menu[role=menu] › .ion-profile__item
+     Built to sit docked bottom-right (.ion-profile--dock), so the menu opens UPWARD; .ion-profile--down opens it below.
+     Keys: Enter / Space / ↑ / ↓ open · ↑ ↓ Home End move · Esc closes. Click outside closes.
+     • Event: "profileselect" {label, item}   • API: el.profile.open() · .close() · .toggle() */
+  function initProfiles(root) {
+    root.querySelectorAll("[data-profile]").forEach(host => {
+      if (host.profile) return;
+      const trig = host.querySelector(".ion-profile__trigger"), menu = host.querySelector(".ion-profile__menu");
+      if (!trig || !menu) return;
+      const items = () => [...menu.querySelectorAll(".ion-profile__item")];
+      items().forEach(i => i.setAttribute("tabindex", "-1"));
+      const pill = hoverPill(menu, ".ion-profile__item:not(.ion-profile__item--danger)");
+      menu.addEventListener("pointerover", e => { if (e.target.closest(".ion-profile__item--danger")) pill.hide(); });
+      let hideT = 0;
+      const isOpen = () => trig.getAttribute("aria-expanded") === "true";
+      const focusAt = i => { const all = items(); const t = all[(i + all.length) % all.length]; if (t) { t.focus(); t.classList.contains("ion-profile__item--danger") ? pill.hide() : pill.to(t); } };
+      const open = (at = 0) => {
+        clearTimeout(hideT);
+        menu.hidden = false; void menu.offsetWidth; menu.classList.add("is-open");
+        trig.setAttribute("aria-expanded", "true");
+        if (at !== null) requestAnimationFrame(() => focusAt(at));
+      };
+      const close = (refocus) => {
+        if (!isOpen()) return;
+        menu.classList.remove("is-open"); trig.setAttribute("aria-expanded", "false"); pill.hide();
+        hideT = setTimeout(() => { if (!isOpen()) menu.hidden = true; }, reduceMotion.matches ? 0 : 260);
+        if (refocus) trig.focus();
+      };
+      const toggle = () => (isOpen() ? close() : open(null));
+      trig.addEventListener("click", toggle);
+      trig.addEventListener("keydown", e => {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); const up = !host.classList.contains("ion-profile--down"); open((e.key === "ArrowUp") === up ? -1 : 0); }
+      });
+      menu.addEventListener("keydown", e => {
+        const all = items(), i = all.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); focusAt(i + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); focusAt(i < 0 ? -1 : i - 1); }
+        else if (e.key === "Home") { e.preventDefault(); focusAt(0); }
+        else if (e.key === "End") { e.preventDefault(); focusAt(-1); }
+        else if (e.key === "Escape") { e.preventDefault(); close(true); }
+        else if (e.key === "Tab") close();
+      });
+      menu.addEventListener("click", e => {
+        const it = e.target.closest(".ion-profile__item"); if (!it) return;
+        const label = (it.querySelector("span") || it).textContent.trim();
+        host.dispatchEvent(new CustomEvent("profileselect", { bubbles: true, detail: { label, item: it } }));
+        close(true);
+      });
+      document.addEventListener("pointerdown", e => { if (isOpen() && !host.contains(e.target)) close(); });
+      host.profile = { open: () => open(0), close: () => close(), toggle };
+    });
+  }
+
   function init(root = document) {
     initGlow(root);
     root.querySelectorAll("[data-particles]").forEach(initParticles);
@@ -770,6 +1059,10 @@
     initPagination(root);
     initSidebars(root);
     initSecrets(root);
+    initAiLoaders(root);
+    initFlux(root);
+    initUploads(root);
+    initProfiles(root);
     segmentedMotion(root);
     pauseOffscreen(root);
   }

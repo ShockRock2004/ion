@@ -30,6 +30,7 @@ module.exports = {
         primary: { DEFAULT: 'var(--color-primary)', fg: 'var(--color-primary-fg)' },
         accent: 'var(--color-accent-text)',
         success: 'var(--color-success)',
+        danger: 'var(--color-danger)',
         hover: 'var(--color-hover)',
         glow: { from: 'var(--glow-from)', to: 'var(--glow-to)' },
       },

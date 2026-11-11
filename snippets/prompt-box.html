@@ -1,0 +1,20 @@
+<!-- Ion · Prompt box · ion-ai.js. The chat input: attach / paste / drop files, one of Search · Think · Canvas, voice message, send. Listen for promptsend {message, files, mode, voice}; el.prompt.busy(true) while answering. -->
+<div class="ion-prompt" data-prompt>
+  <textarea class="ion-prompt__input" rows="1" placeholder="Type your message here…" aria-label="Message"></textarea>
+  <div class="ion-prompt__bar">
+    <div class="ion-prompt__tools">
+      <button class="ion-prompt__tool" type="button" data-prompt-attach aria-label="Attach files"><i data-lucide="paperclip"></i></button>
+      <input type="file" multiple hidden>
+      <button class="ion-prompt__mode" type="button" aria-pressed="false" data-mode="search" data-placeholder="Search the web…"><i data-lucide="globe"></i><span class="ion-prompt__mode-label"><span>Search</span></span></button>
+      <span class="ion-prompt__sep" aria-hidden="true"></span>
+      <button class="ion-prompt__mode" type="button" aria-pressed="false" data-mode="think" data-placeholder="Think deeply…"><i data-lucide="brain"></i><span class="ion-prompt__mode-label"><span>Think</span></span></button>
+      <span class="ion-prompt__sep" aria-hidden="true"></span>
+      <button class="ion-prompt__mode" type="button" aria-pressed="false" data-mode="canvas" data-placeholder="Create on canvas…"><i data-lucide="folder-code"></i><span class="ion-prompt__mode-label"><span>Canvas</span></span></button>
+    </div>
+    <button class="ion-prompt__send" type="button" data-state="mic" aria-label="Record voice message">
+      <span data-ico="mic"><i data-lucide="mic"></i></span>
+      <span data-ico="send"><i data-lucide="arrow-up"></i></span>
+      <span data-ico="stop"><i data-lucide="square"></i></span>
+    </button>
+  </div>
+</div>

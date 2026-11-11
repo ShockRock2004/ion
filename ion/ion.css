@@ -34,6 +34,7 @@
   --color-segment-bg: #131313;  /* segmented control track */
   --color-hover: rgba(250, 250, 250, .07); /* hover pill / ghost hover */
   --color-success: #22c55e;     /* positive deltas */
+  --color-danger: #f87171;      /* errors, destructive actions (Sign out) */
   --color-accent-text: #60a5fa; /* blue used as text/icon on the background */
   --color-hairline: #222939;    /* section divider line core */
   --color-spark: #ffffff;       /* badge rim sweep */
@@ -74,7 +75,7 @@
     --color-bg: #ffffff; --color-card: #ffffff; --color-surface: #fafafa; --color-muted: #f4f4f5; --color-border: #e4e4e7;
     --color-heading-stroke: #0a0a0a; --color-text: #0a0a0a; --color-text-2: #3f3f46; --color-text-muted: #71717a; --color-text-3: #a1a1aa;
     --color-text-soft: rgba(10, 10, 10, .72); --color-primary: #0a0a0a; --color-primary-fg: #fafafa; --color-segment-bg: #f4f4f5;
-    --color-hover: rgba(10, 10, 10, .05); --color-success: #16a34a; --color-accent-text: #2563eb; --color-hairline: #c9d3e6;
+    --color-hover: rgba(10, 10, 10, .05); --color-success: #16a34a; --color-danger: #dc2626; --color-accent-text: #2563eb; --color-hairline: #c9d3e6;
     --color-spark: #3b82f6; --color-particle: #737373; --shadow-pop: 0 24px 48px -12px rgba(15, 23, 42, .22); --shadow-soft: 0 4px 16px rgba(15, 23, 42, .12);
     --select-glow: 0 0 14px rgba(37, 99, 235, .3); --glow-spot: rgba(59, 130, 246, .07); --media-filter: invert(1) hue-rotate(180deg);
     color-scheme: light;
@@ -85,7 +86,7 @@
   --color-bg: #ffffff; --color-card: #ffffff; --color-surface: #fafafa; --color-muted: #f4f4f5; --color-border: #e4e4e7;
   --color-heading-stroke: #0a0a0a; --color-text: #0a0a0a; --color-text-2: #3f3f46; --color-text-muted: #71717a; --color-text-3: #a1a1aa;
   --color-text-soft: rgba(10, 10, 10, .72); --color-primary: #0a0a0a; --color-primary-fg: #fafafa; --color-segment-bg: #f4f4f5;
-  --color-hover: rgba(10, 10, 10, .05); --color-success: #16a34a; --color-accent-text: #2563eb; --color-hairline: #c9d3e6;
+  --color-hover: rgba(10, 10, 10, .05); --color-success: #16a34a; --color-danger: #dc2626; --color-accent-text: #2563eb; --color-hairline: #c9d3e6;
   --color-spark: #3b82f6; --color-particle: #737373; --shadow-pop: 0 24px 48px -12px rgba(15, 23, 42, .22); --shadow-soft: 0 4px 16px rgba(15, 23, 42, .12);
   --select-glow: 0 0 14px rgba(37, 99, 235, .3); --glow-spot: rgba(59, 130, 246, .07); --media-filter: invert(1) hue-rotate(180deg);
   color-scheme: light;
@@ -1263,6 +1264,253 @@ a { color: var(--color-hero); text-underline-offset: 3px; }
 .ion-chart-head h4 { margin: 0; font-family: var(--font-sans); font-size: .875rem; font-weight: 700; color: var(--color-text); -webkit-text-stroke: 0; font-stretch: 100%; letter-spacing: 0; }
 .ion-chart-head p { margin: 0; font-size: 11px; line-height: 1.4; color: var(--color-text-muted); }
 
+/* ==========================================================================
+   AI · FILES · ACCOUNTS: ai loader · flux loader · prompt box · assistant ·
+   file upload · profile menu · Google sign-in
+   ========================================================================== */
+/* ---------- AI loader: rim-lit sphere turning behind pulsing letters ------ */
+/* Two shadow layers turn together; the second fades in and out so the rim light shifts
+   color without animating box-shadow (transform + opacity only). Same in both modes. */
+.ion-ai-loader { --size: 180px; position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--size); height: var(--size); color: var(--color-text); font: 500 calc(var(--size) * .09)/1 var(--font-sans); letter-spacing: .01em; user-select: none; }
+.ion-ai-loader::before, .ion-ai-loader::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; will-change: transform; }
+.ion-ai-loader::before { box-shadow: 0 6px 12px 0 #38bdf8 inset, 0 12px 18px 0 #005dff inset, 0 36px 36px 0 #1e40af inset, 0 0 3px 1.2px rgba(56, 189, 248, .3), 0 0 6px 1.8px rgba(0, 93, 255, .2); animation: ion-ai-turn 5s linear infinite; }
+.ion-ai-loader::after { box-shadow: 0 6px 12px 0 #60a5fa inset, 0 12px 6px 0 #0284c7 inset, 0 24px 36px 0 #005dff inset, 0 0 3px 1.2px rgba(56, 189, 248, .3), 0 0 6px 1.8px rgba(0, 93, 255, .2); animation: ion-ai-turn-b 5s linear infinite; }
+.ion-ai-loader__text { position: relative; z-index: 1; white-space: nowrap; }
+.ion-ai-loader__text span { display: inline-block; opacity: .4; animation: ion-ai-letter 3s infinite; animation-delay: calc(var(--i, 0) * .1s); }
+.ion-ai-loader--sm { --size: 96px; }
+.ion-ai-loader--lg { --size: 240px; }
+@keyframes ion-ai-turn { from { transform: rotate(90deg); } to { transform: rotate(450deg); } }
+@keyframes ion-ai-turn-b { 0% { transform: rotate(90deg); opacity: 0; } 50% { transform: rotate(270deg); opacity: 1; } 100% { transform: rotate(450deg); opacity: 0; } }
+@keyframes ion-ai-letter { 0%, 100% { opacity: .4; transform: none; } 20% { opacity: 1; transform: scale(1.15); } 40% { opacity: .7; transform: none; } }
+
+/* ---------- Flux loader: glowing progress bar, phase labels fly in -------- */
+/* The fill is a full-width bar slid in from the left (transform only); its leading edge carries a spark. */
+.ion-flux { --p: 0%; display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; max-width: 440px; }
+.ion-flux__label { display: flex; align-items: center; justify-content: center; height: 2rem; color: var(--color-text-2); font: 600 1.5rem/1 var(--font-sans); letter-spacing: -.02em; white-space: nowrap; }
+.ion-flux__label span { display: inline-block; white-space: pre; }
+.ion-flux__track { position: relative; width: 100%; height: 10px; border-radius: 9999px; background: rgba(var(--fg-rgb), .08); }
+.ion-flux__clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.ion-flux__fill, .ion-flux__spark { position: absolute; inset: 0; transform: translateX(calc(var(--p) - 100%)); transition: transform .6s var(--ease-spring); will-change: transform; }
+.ion-flux__fill { border-radius: 9999px; overflow: hidden; background: linear-gradient(90deg, var(--blue-600), var(--blue-500) 55%, var(--blue-400)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.ion-flux__fill::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(186, 230, 253, .95), transparent); filter: blur(2px); transform: translateX(-100%); animation: ion-flux-sheen 2s var(--ease-out) infinite; }
+.ion-flux__spark { pointer-events: none; }
+.ion-flux__spark::after { content: ""; position: absolute; top: 50%; right: -14px; width: 28px; height: 28px; margin-top: -14px; border-radius: 9999px; background: radial-gradient(circle, rgba(186, 230, 253, .9), rgba(59, 130, 246, .45) 40%, transparent 70%); filter: blur(2px); transition: opacity var(--dur-2); }
+.ion-flux__track::after { content: ""; position: absolute; inset: -6px 0; border-radius: 9999px; background: linear-gradient(90deg, rgba(59, 130, 246, .35), transparent); filter: blur(10px); opacity: .9; transform-origin: left; transform: scaleX(var(--pf, 0)); transition: transform .6s var(--ease-spring); pointer-events: none; z-index: -1; }
+.ion-flux.is-empty .ion-flux__spark::after { opacity: 0; }
+.ion-flux.is-done .ion-flux__fill::before { animation: none; opacity: 0; }
+.ion-flux.is-done .ion-flux__spark::after { opacity: .5; }
+@keyframes ion-flux-sheen { to { transform: translateX(300%); } }
+
+/* ---------- Prompt box ----------------------------------------------------- */
+.ion-prompt { position: relative; display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 10px 10px 8px; border: 1px solid var(--color-border); border-radius: 24px; background: linear-gradient(rgba(var(--fg-rgb), .035), rgba(var(--fg-rgb), .035)), var(--color-card); box-shadow: var(--shadow-soft); transition: border-color var(--dur-2), box-shadow var(--dur-2); }
+.ion-prompt:focus-within { border-color: rgba(59, 130, 246, .45); box-shadow: var(--shadow-soft), 0 0 0 4px rgba(59, 130, 246, .1); }
+.ion-prompt.is-drag { border-style: dashed; border-color: var(--blue-500); }
+.ion-prompt__files { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 4px; }
+.ion-prompt__files[hidden] { display: none; }
+.ion-prompt__file { position: relative; display: flex; align-items: center; gap: 8px; height: 56px; max-width: 220px; padding: 0 30px 0 8px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-card); color: var(--color-text-2); font-size: .8125rem; }
+.ion-prompt__file--image { width: 56px; padding: 0; overflow: hidden; }
+.ion-prompt__file img { width: 100%; height: 100%; object-fit: cover; }
+.ion-prompt__file > svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-accent-text); }
+.ion-prompt__file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ion-prompt__unfile { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 9999px; background: rgba(var(--bg-rgb), .8); color: var(--color-text); cursor: pointer; transition: transform var(--dur-1); }
+.ion-prompt__unfile svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.ion-prompt__unfile:active { transform: scale(.9); }
+.ion-prompt__input { display: block; width: 100%; min-height: 44px; max-height: 240px; padding: 6px 8px; border: 0; background: none; resize: none; outline: none; color: var(--color-text); font: 400 .9375rem/1.5 var(--font-sans); }
+.ion-prompt__input::placeholder { color: var(--color-text-3); }
+.ion-prompt__input[hidden], .ion-prompt__rec[hidden] { display: none; }
+.ion-prompt__rec { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 6px 8px; }
+.ion-prompt__rec-time { display: flex; align-items: center; gap: 8px; color: var(--color-text-muted); font: 500 .8125rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ion-prompt__rec-time::before { content: ""; width: 8px; height: 8px; border-radius: 9999px; background: var(--blue-500); box-shadow: 0 0 10px rgba(59, 130, 246, .8); animation: ion-prompt-dot 1.2s ease-in-out infinite; }
+.ion-prompt__bars { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 28px; }
+.ion-prompt__bars i { flex: 0 0 2px; height: 100%; border-radius: 9999px; background: var(--blue-500); opacity: .85; transform: scaleY(.1); animation: ion-prompt-bar 1.1s ease-in-out infinite; animation-delay: calc(var(--i) * -37ms); }
+.ion-prompt__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ion-prompt__tools { display: flex; align-items: center; gap: 4px; min-width: 0; transition: opacity var(--dur-2); }
+.ion-prompt.is-recording .ion-prompt__tools { opacity: 0; pointer-events: none; }
+.ion-prompt__tool, .ion-prompt__mode { display: inline-flex; align-items: center; height: 32px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--color-text-muted); font: 500 .8125rem/1 var(--font-sans); cursor: pointer; transition: color var(--dur-1), background-color var(--dur-1), border-color var(--dur-2), transform var(--dur-1); }
+.ion-prompt__tool { justify-content: center; width: 32px; padding: 0; }
+.ion-prompt__mode { padding: 0 7px; }
+.ion-prompt__tool:hover, .ion-prompt__mode:hover { color: var(--color-text); background: var(--color-hover); }
+.ion-prompt__tool:active, .ion-prompt__mode:active, .ion-prompt__send:active { transform: scale(.97); }
+.ion-prompt__tool svg, .ion-prompt__mode svg { width: 16px; height: 16px; flex-shrink: 0; stroke-width: 2; }
+.ion-prompt__mode-label { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns var(--dur-3) var(--ease-spring), opacity var(--dur-2); }
+.ion-prompt__mode-label > span { min-width: 0; overflow: hidden; white-space: nowrap; padding-left: 0; transition: padding var(--dur-3) var(--ease-spring); }
+.ion-prompt__mode[aria-pressed="true"] { color: var(--color-accent-text); background: rgba(59, 130, 246, .12); border-color: rgba(59, 130, 246, .35); }
+.ion-prompt__mode[aria-pressed="true"] svg { animation: ion-prompt-pop var(--dur-3) var(--ease-spring); }
+.ion-prompt__mode[aria-pressed="true"] .ion-prompt__mode-label { grid-template-columns: 1fr; opacity: 1; }
+.ion-prompt__mode[aria-pressed="true"] .ion-prompt__mode-label > span { padding-left: 5px; }
+.ion-prompt__sep { flex-shrink: 0; width: 1px; height: 16px; margin: 0 2px; background: linear-gradient(transparent, rgba(var(--fg-rgb), .2), transparent); }
+.ion-prompt__tool:focus-visible, .ion-prompt__mode:focus-visible, .ion-prompt__send:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 1px; }
+.ion-prompt__send { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-muted); cursor: pointer; transition: background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1); }
+.ion-prompt__send:hover { color: var(--color-text); background: var(--color-hover); }
+.ion-prompt__send > span { position: absolute; display: grid; place-items: center; opacity: 0; transform: scale(.5); filter: blur(3px); transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-spring), filter var(--dur-2); }
+.ion-prompt__send svg { width: 16px; height: 16px; stroke-width: 2; }
+.ion-prompt__send[data-state="mic"] [data-ico="mic"], .ion-prompt__send[data-state="send"] [data-ico="send"], .ion-prompt__send[data-state="stop"] [data-ico="stop"], .ion-prompt__send[data-state="busy"] [data-ico="stop"] { opacity: 1; transform: none; filter: blur(0); }
+.ion-prompt__send[data-state="send"], .ion-prompt__send[data-state="busy"] { background: var(--color-primary); color: var(--color-primary-fg); }
+.ion-prompt__send[data-state="send"]:hover { box-shadow: 0 0 0 4px rgba(var(--fg-rgb), .1); }
+.ion-prompt__send[data-state="stop"] { background: rgba(59, 130, 246, .14); color: var(--color-accent-text); box-shadow: 0 0 14px rgba(59, 130, 246, .35); }
+.ion-prompt__send [data-ico="stop"] svg { width: 12px; height: 12px; fill: currentColor; }
+@keyframes ion-prompt-bar { 0%, 100% { transform: scaleY(.12); } 50% { transform: scaleY(var(--h, .6)); } }
+@keyframes ion-prompt-dot { 50% { opacity: .35; } }
+@keyframes ion-prompt-pop { 0% { transform: rotate(-20deg) scale(.8); } 100% { transform: none; } }
+
+/* ---------- Assistant (orb + composer + category suggestions) ------------- */
+.ion-assistant { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 760px; margin: 0 auto; }
+.ion-assistant__hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 8px; }
+.ion-assistant__orb { --orb-size: 80px; --orb-a: #38bdf8; --orb-b: #2563eb; --orb-spin: 6s; margin-bottom: 24px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 32px rgba(59, 130, 246, .45), 0 0 80px rgba(56, 189, 248, .18); }
+.ion-assistant__orb::before { filter: blur(6px); }
+.ion-assistant__title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; }
+.ion-assistant__lead { margin: 12px 0 0; color: var(--color-text-muted); }
+.ion-assistant__composer { width: 100%; }
+.ion-assistant__composer .ion-box__inner { padding: 0; }
+.ion-assistant__input { display: block; width: 100%; min-height: 56px; max-height: 220px; padding: 18px 18px 6px; border: 0; background: none; resize: none; outline: none; color: var(--color-text); font: 400 .9375rem/1.5 var(--font-sans); }
+.ion-assistant__input::placeholder { color: var(--color-text-3); }
+.ion-assistant__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px 12px 14px; }
+.ion-assistant__chips, .ion-assistant__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ion-assistant__chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid transparent; border-radius: 9999px; background: rgba(var(--fg-rgb), .06); color: var(--color-text-muted); font: 500 .8125rem/1 var(--font-sans); cursor: pointer; transition: color var(--dur-1), background-color var(--dur-1), border-color var(--dur-2), transform var(--dur-1); }
+.ion-assistant__chip:hover { color: var(--color-text); background: rgba(var(--fg-rgb), .1); }
+.ion-assistant__chip[aria-pressed="true"] { color: var(--color-accent-text); background: rgba(59, 130, 246, .12); border-color: rgba(59, 130, 246, .35); }
+.ion-assistant__chip svg { width: 14px; height: 14px; stroke-width: 2; }
+.ion-assistant__btn { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px; background: transparent; color: var(--color-text-muted); cursor: pointer; transition: color var(--dur-1), background-color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1); }
+.ion-assistant__btn:hover { color: var(--color-text); background: var(--color-hover); }
+.ion-assistant__btn svg { width: 16px; height: 16px; stroke-width: 2; }
+.ion-assistant__btn[hidden] { display: none; }
+.ion-assistant__btn--send { background: rgba(var(--fg-rgb), .08); }
+.ion-assistant__btn--send.is-ready { background: var(--color-primary); color: var(--color-primary-fg); }
+.ion-assistant__btn--send.is-ready:hover { box-shadow: 0 0 0 4px rgba(var(--fg-rgb), .1); }
+.ion-assistant__btn[aria-pressed="true"] { color: var(--color-accent-text); background: rgba(59, 130, 246, .14); box-shadow: 0 0 14px rgba(59, 130, 246, .35); }
+.ion-assistant__upload { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid rgba(var(--border-rgb), .7); }
+.ion-assistant__upload-btn { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; margin-left: -6px; border: 0; border-radius: 8px; background: none; color: var(--color-text-2); font: 500 .8125rem/1 var(--font-sans); cursor: pointer; transition: background-color var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.ion-assistant__upload-btn:hover { background: var(--color-hover); color: var(--color-text); }
+.ion-assistant__upload-btn svg { width: 16px; height: 16px; stroke-width: 2; }
+.ion-assistant__file { display: inline-flex; align-items: center; gap: 6px; height: 26px; max-width: 200px; padding: 0 4px 0 10px; border-radius: 9999px; background: rgba(59, 130, 246, .1); color: var(--color-accent-text); font-size: .75rem; }
+.ion-assistant__file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ion-assistant__file button { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 9999px; background: none; color: inherit; cursor: pointer; }
+.ion-assistant__file button:hover { background: rgba(59, 130, 246, .2); }
+.ion-assistant__file svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.ion-assistant__cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.ion-assistant__cat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 84px; padding: 14px 8px; border: 1px solid rgba(var(--border-rgb), .9); border-radius: var(--radius-lg); background: var(--color-card); color: var(--color-text-2); font: 500 .875rem/1 var(--font-sans); cursor: pointer; transition: border-color var(--dur-2), background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1); }
+.ion-assistant__cat svg { width: 20px; height: 20px; color: var(--color-text-muted); transition: color var(--dur-2), transform var(--dur-3) var(--ease-spring); }
+.ion-assistant__cat:hover { border-color: rgba(59, 130, 246, .35); color: var(--color-text); }
+.ion-assistant__cat:hover svg { transform: translateY(-2px); color: var(--color-accent-text); }
+.ion-assistant__cat:active { transform: scale(.97); }
+.ion-assistant__cat[aria-pressed="true"] { border-color: rgba(59, 130, 246, .5); background: rgba(59, 130, 246, .08); color: var(--color-accent-text); box-shadow: 0 0 24px rgba(59, 130, 246, .15); }
+.ion-assistant__cat[aria-pressed="true"] svg { color: var(--color-accent-text); }
+.ion-assistant__cat:focus-visible, .ion-assistant__chip:focus-visible, .ion-assistant__btn:focus-visible, .ion-assistant__upload-btn:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+.ion-assistant__suggest { width: 100%; }
+.ion-assistant__suggest[hidden], .ion-assistant__list[hidden] { display: none; }
+.ion-assistant__suggest .ion-box__inner { padding: 8px; }
+.ion-assistant__list { margin: 0; padding: 0; list-style: none; }
+.ion-assistant__list-title { padding: 8px 12px 6px; margin: 0; color: var(--color-text-muted); }
+.ion-assistant__list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--color-text-2); font: 400 .875rem/1.4 var(--font-sans); text-align: left; cursor: pointer; transition: color var(--dur-1), transform var(--dur-1); }
+.ion-assistant__list button:hover, .ion-assistant__list button:focus-visible { color: var(--color-text); outline: none; }
+.ion-assistant__list button:focus-visible { box-shadow: inset 0 0 0 1px rgba(59, 130, 246, .5); }
+.ion-assistant__list button:active { transform: scale(.99); }
+.ion-assistant__list svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-accent-text); stroke-width: 2; }
+@media (max-width: 520px) { .ion-assistant__cats { gap: 8px; } .ion-assistant__cat { min-height: 72px; } .ion-assistant__row { flex-wrap: wrap; } }
+
+/* ---------- File upload ---------------------------------------------------- */
+.ion-upload { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.ion-upload__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 2px; }
+.ion-upload__head .ion-box__title { margin: 0; font-size: 1rem; }
+.ion-upload__count { display: block; margin: 4px 0 0; color: var(--color-text-muted); font-size: .8125rem; }
+.ion-upload__drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px 24px; border: 1px dashed rgba(var(--fg-rgb), .18); border-radius: 18px; background: rgba(var(--fg-rgb), .02); text-align: center; cursor: pointer; transition: border-color var(--dur-2), background-color var(--dur-2); }
+.ion-upload__drop:hover, .ion-upload__drop.is-drag, .ion-upload__drop:focus-within { border-color: rgba(59, 130, 246, .55); background: rgba(59, 130, 246, .05); }
+.ion-upload__drop:focus-within { box-shadow: 0 0 0 4px rgba(59, 130, 246, .1); }
+.ion-upload__drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* The cloud: no tile around it. On hover / drag / focus the shape fills with the blue gradient. */
+.ion-upload__cloud { width: 52px; height: 52px; margin-bottom: 8px; overflow: visible; color: var(--color-text-muted); transition: color var(--dur-2), filter var(--dur-3), transform var(--dur-3) var(--ease-spring); }
+.ion-upload__cloud-fill { opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
+.ion-upload__arrow { transition: transform var(--dur-3) var(--ease-spring), stroke var(--dur-2); }
+.ion-upload__drop:hover .ion-upload__cloud, .ion-upload__drop.is-drag .ion-upload__cloud, .ion-upload__drop:focus-within .ion-upload__cloud { color: var(--sky-400); transform: translateY(-2px); filter: drop-shadow(0 6px 16px rgba(59, 130, 246, .45)); }
+.ion-upload__drop:hover .ion-upload__cloud-fill, .ion-upload__drop.is-drag .ion-upload__cloud-fill, .ion-upload__drop:focus-within .ion-upload__cloud-fill { opacity: 1; }
+.ion-upload__drop:hover .ion-upload__arrow, .ion-upload__drop.is-drag .ion-upload__arrow, .ion-upload__drop:focus-within .ion-upload__arrow { stroke: #fff; transform: translateY(-1.5px); }
+.ion-upload__title { color: var(--color-text); font-size: 1rem; font-weight: 600; }
+.ion-upload__hint { color: var(--color-text-muted); font-size: .8125rem; }
+.ion-upload__drop .ion-btn { margin-top: 12px; height: 32px; padding: 0 16px; border-radius: 9999px; pointer-events: none; }
+.ion-upload__list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ion-upload__list:empty { display: none; }
+.ion-upload__item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid rgba(var(--border-rgb), .9); border-radius: 16px; background: rgba(var(--fg-rgb), .02); }
+.ion-upload__icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: rgba(var(--fg-rgb), .06); color: var(--color-text-muted); }
+.ion-upload__icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
+.ion-upload__item[data-status="uploading"] .ion-upload__icon { color: var(--color-accent-text); background: rgba(59, 130, 246, .1); }
+.ion-upload__body { flex: 1; min-width: 0; }
+.ion-upload__row { display: flex; align-items: center; gap: 8px; }
+.ion-upload__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-size: .875rem; font-weight: 600; }
+.ion-upload__meta { display: block; margin-top: 2px; color: var(--color-text-muted); font-size: .75rem; }
+.ion-upload__meta em { font-style: normal; color: var(--color-danger); }
+.ion-upload__pct { color: var(--color-text-muted); font: 500 .6875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ion-upload__actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.ion-upload__state { display: grid; place-items: center; width: 24px; height: 24px; }
+.ion-upload__state svg { width: 16px; height: 16px; stroke-width: 2; }
+.ion-upload__item[data-status="success"] .ion-upload__state { color: var(--color-success); }
+.ion-upload__item[data-status="error"] .ion-upload__state { color: var(--color-danger); }
+.ion-upload__act { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--color-text-muted); cursor: pointer; transition: color var(--dur-1), background-color var(--dur-1), transform var(--dur-1); }
+.ion-upload__act[hidden] { display: none; }
+.ion-upload__act:hover { color: var(--color-text); background: var(--color-hover); }
+.ion-upload__act:active { transform: scale(.9); }
+.ion-upload__act:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 1px; }
+.ion-upload__act svg { width: 14px; height: 14px; stroke-width: 2; }
+.ion-upload__bar { position: relative; height: 4px; margin-top: 10px; overflow: hidden; border-radius: 9999px; background: rgba(var(--fg-rgb), .08); }
+.ion-upload__bar span { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue-600), var(--blue-400)); box-shadow: 0 0 10px rgba(59, 130, 246, .6); transform: translateX(calc(var(--p, 0%) - 100%)); transition: transform .5s var(--ease-spring), background-color var(--dur-2); }
+.ion-upload__item[data-status="success"] .ion-upload__bar span { background: var(--color-success); box-shadow: none; }
+.ion-upload__item[data-status="error"] .ion-upload__bar { display: none; }
+
+/* ---------- Profile menu (card docked bottom-right, menu opens upward) ---- */
+.ion-profile { position: relative; display: inline-block; }
+.ion-profile--dock { position: fixed; right: 16px; bottom: 16px; z-index: 60; }
+.ion-profile__trigger { display: flex; align-items: center; gap: 14px; min-width: 248px; padding: 10px 12px 10px 14px; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-card); color: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow-soft); transition: border-color var(--dur-2), box-shadow var(--dur-2), transform var(--dur-1); }
+.ion-profile__trigger:hover, .ion-profile__trigger[aria-expanded="true"] { border-color: rgba(59, 130, 246, .45); box-shadow: var(--shadow-soft), 0 0 20px rgba(59, 130, 246, .15); }
+.ion-profile__trigger:active { transform: scale(.98); }
+.ion-profile__trigger:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+.ion-profile__who { flex: 1; min-width: 0; }
+.ion-profile__who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-size: .875rem; font-weight: 600; }
+.ion-profile__who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-muted); font-size: .75rem; }
+.ion-profile__avatar { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border-radius: 9999px; background: linear-gradient(135deg, #5eead4, var(--blue-500)); color: #fff; font: 600 .75rem/1 var(--font-sans); box-shadow: 0 0 0 2px var(--color-card), 0 0 0 3.5px rgba(59, 130, 246, .7); }
+.ion-profile__avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.ion-profile__chev { display: grid; place-items: center; color: var(--color-text-muted); transition: transform var(--dur-3) var(--ease-spring), color var(--dur-2); }
+.ion-profile__chev svg { width: 16px; height: 16px; stroke-width: 2; }
+.ion-profile__trigger[aria-expanded="true"] .ion-profile__chev { transform: rotate(180deg); color: var(--color-accent-text); }
+.ion-profile__menu { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 50; display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 248px; padding: 6px; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-card); box-shadow: var(--shadow-pop); opacity: 0; transform: translateY(6px) scale(.97); filter: blur(4px); transform-origin: bottom right; transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-spring), filter var(--dur-2); }
+.ion-profile__menu.is-open { opacity: 1; transform: none; filter: blur(0); }
+.ion-profile__menu[hidden] { display: none; }
+.ion-profile--down .ion-profile__menu { top: calc(100% + 8px); bottom: auto; transform-origin: top right; transform: translateY(-6px) scale(.97); }
+.ion-profile--down .ion-profile__menu.is-open { transform: none; }
+.ion-profile__item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--color-text-2); font: 500 .875rem/1 var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; outline: none; transition: color var(--dur-1), transform var(--dur-1); }
+.ion-profile__item:hover, .ion-profile__item:focus-visible { color: var(--color-text); }
+.ion-profile__item:focus-visible { box-shadow: inset 0 0 0 1px rgba(59, 130, 246, .5); }
+.ion-profile__item:active { transform: scale(.98); }
+.ion-profile__item > svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-text-muted); stroke-width: 2; transition: color var(--dur-1); }
+.ion-profile__item:hover > svg, .ion-profile__item:focus-visible > svg { color: var(--color-accent-text); }
+.ion-profile__item > span:first-of-type { flex: 1; }
+.ion-profile__tag { padding: 4px 8px; border: 1px solid rgba(59, 130, 246, .3); border-radius: 8px; background: rgba(59, 130, 246, .1); color: var(--color-accent-text); font: 500 .6875rem/1 var(--font-mono); letter-spacing: .02em; }
+.ion-profile__tag--pro { border-color: rgba(56, 189, 248, .45); background: linear-gradient(135deg, rgba(56, 189, 248, .2), rgba(37, 99, 235, .2)); letter-spacing: .2em; }
+.ion-profile__sep { height: 1px; margin: 4px 8px; background: linear-gradient(90deg, transparent, var(--color-border), transparent); }
+.ion-profile__item--danger { margin-top: 2px; color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 10%, transparent); }
+.ion-profile__item--danger > svg, .ion-profile__item--danger:hover > svg, .ion-profile__item--danger:focus-visible > svg { color: currentColor; }
+.ion-profile__item--danger:hover, .ion-profile__item--danger:focus-visible { color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 16%, transparent); }
+.ion-profile__menu .ion-motion--hover { border-radius: 12px; }
+@media (max-width: 480px) { .ion-profile--dock { right: 12px; bottom: 12px; } .ion-profile__trigger, .ion-profile__menu { min-width: 220px; } }
+
+/* ---------- Google sign-in (one button, no email or password) ----------- */
+.ion-auth { width: 100%; max-width: 400px; margin: 0 auto; }
+.ion-auth .ion-box__inner { padding: 36px 28px 28px; }
+.ion-auth__content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ion-auth__mark { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(56, 189, 248, .16), rgba(37, 99, 235, .16)); color: var(--color-accent-text); box-shadow: inset 0 0 0 1px rgba(59, 130, 246, .3), 0 0 32px rgba(59, 130, 246, .2); }
+.ion-auth__mark svg { width: 30px; height: 30px; }
+.ion-auth__title { margin: 0; font-size: clamp(1.75rem, 4vw, 2rem); line-height: 1.15; }
+.ion-auth__text { max-width: 30ch; margin: 12px 0 28px; color: var(--color-text-muted); }
+.ion-btn--google { width: 100%; height: 46px; padding: 0 20px; gap: 12px; border-radius: 12px; background: var(--color-primary); color: var(--color-primary-fg); font-size: .9375rem; font-weight: 600; }
+.ion-btn--google:hover { box-shadow: 0 0 0 4px rgba(var(--fg-rgb), .1), 0 8px 24px rgba(59, 130, 246, .2); }
+.ion-btn--google:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+.ion-btn--google .ion-auth__g { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 9999px; background: #fff; }
+.ion-btn--google .ion-auth__g svg { width: 16px; height: 16px; }
+.ion-btn--google[aria-busy="true"] .ion-auth__g { display: none; }
+.ion-auth__note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 16px 0 0; color: var(--color-text-3); font-size: .75rem; }
+.ion-auth__note svg { width: 14px; height: 14px; stroke-width: 2; color: var(--color-success); }
+.ion-auth__fine { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(var(--border-rgb), .7); color: var(--color-text-muted); font-size: .75rem; line-height: 1.6; }
+.ion-auth__fine a { color: var(--color-text-2); text-decoration: underline; text-decoration-color: rgba(var(--fg-rgb), .3); text-underline-offset: 2px; }
+.ion-auth__fine a:hover { color: var(--color-text); }
+
 /* ---------- Keyframes --------------------------------------------------- */
 @keyframes ion-orbit {
   0%   { transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg)); }
@@ -1286,4 +1534,7 @@ a { color: var(--color-hero); text-underline-offset: 3px; }
   .ion-secret__cover, .ion-secret__flap, .ion-glow-btn, .ion-rec__extra, .ion-vpick__pop, .ion-tracks__menu { transition: none !important; }
   .ion-rec.is-recording .ion-rec__stop, .ion-rec.is-demo .ion-rec__bar, .ion-orb::before, .ion-orb.is-talking, .ion-tracks__eq i { animation: none; }
   .ion-secret__value svg { animation: none; }
+  .ion-ai-loader::before, .ion-ai-loader::after, .ion-ai-loader__text span, .ion-flux__fill::before, .ion-prompt__bars i, .ion-prompt__rec-time::before, .ion-prompt__mode svg { animation: none !important; }
+  .ion-ai-loader__text span { opacity: 1; }
+  .ion-flux__fill, .ion-flux__spark, .ion-flux__track::after, .ion-prompt__mode-label, .ion-prompt__send > span, .ion-upload__bar span, .ion-upload__cloud, .ion-profile__menu { transition: none !important; }
 }

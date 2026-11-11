@@ -1,0 +1,71 @@
+<!-- Ion · Assistant · ion.js + ion-ai.js. Empty state of an AI chat: blue orb, composer (tools, dictation, uploads), Image / Document / Audio ideas that fill the composer. Listen for assistantsend {message, files, tools, category}; el.assistant.busy(true) animates the orb. -->
+<div class="ion-assistant" data-assistant>
+  <div class="ion-assistant__hero">
+    <span class="ion-orb ion-assistant__orb" aria-hidden="true"></span>
+    <h2 class="ion-assistant__title">Ready to <span class="ion-accent">assist you</span></h2>
+    <p class="ion-assistant__lead">Ask anything, or start from an image, a document or audio.</p>
+  </div>
+  <div class="ion-box ion-assistant__composer">
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <textarea class="ion-assistant__input" rows="1" placeholder="Ask me anything…" aria-label="Message"></textarea>
+        <div class="ion-assistant__row">
+          <div class="ion-assistant__chips" role="group" aria-label="Tools">
+            <button class="ion-assistant__chip" type="button" aria-pressed="false" data-tool="search"><i data-lucide="search"></i>Search</button>
+            <button class="ion-assistant__chip" type="button" aria-pressed="false" data-tool="research"><i data-lucide="telescope"></i>Deep research</button>
+            <button class="ion-assistant__chip" type="button" aria-pressed="false" data-tool="reason"><i data-lucide="lightbulb"></i>Reason</button>
+          </div>
+          <div class="ion-assistant__actions">
+            <button class="ion-assistant__btn" type="button" data-assistant-mic aria-pressed="false" aria-label="Dictate"><i data-lucide="mic"></i></button>
+            <button class="ion-assistant__btn ion-assistant__btn--send" type="button" data-assistant-send aria-label="Send"><i data-lucide="arrow-up"></i></button>
+          </div>
+        </div>
+        <div class="ion-assistant__upload">
+          <button class="ion-assistant__upload-btn" type="button" data-assistant-upload><i data-lucide="plus"></i>Upload files</button>
+          <input type="file" multiple hidden>
+        </div>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+  <div class="ion-assistant__cats" role="group" aria-label="Start from">
+    <button class="ion-assistant__cat" type="button" aria-pressed="false" data-cat="image"><i data-lucide="image"></i><span>Image</span></button>
+    <button class="ion-assistant__cat" type="button" aria-pressed="false" data-cat="document"><i data-lucide="file-text"></i><span>Document</span></button>
+    <button class="ion-assistant__cat" type="button" aria-pressed="false" data-cat="audio"><i data-lucide="audio-lines"></i><span>Audio</span></button>
+  </div>
+  <div class="ion-box ion-assistant__suggest" hidden>
+    <div class="ion-box__inner" data-glow>
+      <div class="ion-box__mask"></div>
+      <div class="ion-box__content">
+        <ul class="ion-assistant__list" data-cat="image" aria-label="Image ideas" hidden>
+          <li class="ion-assistant__list-title t-label">Image ideas</li>
+          <li><button type="button"><i data-lucide="image"></i>Generate a product shot on a dark studio background</button></li>
+          <li><button type="button"><i data-lucide="image"></i>Turn this sketch into a clean line illustration</button></li>
+          <li><button type="button"><i data-lucide="image"></i>Remove the background from my photo</button></li>
+          <li><button type="button"><i data-lucide="image"></i>Design a set of app icons in a blue palette</button></li>
+          <li><button type="button"><i data-lucide="image"></i>Describe everything you can see in this image</button></li>
+        </ul>
+        <ul class="ion-assistant__list" data-cat="document" aria-label="Document ideas" hidden>
+          <li class="ion-assistant__list-title t-label">Document ideas</li>
+          <li><button type="button"><i data-lucide="file-text"></i>Summarize this PDF in five bullet points</button></li>
+          <li><button type="button"><i data-lucide="file-text"></i>Draft a one-page project proposal</button></li>
+          <li><button type="button"><i data-lucide="file-text"></i>Pull every table out of this report</button></li>
+          <li><button type="button"><i data-lucide="file-text"></i>Rewrite this contract clause in plain English</button></li>
+          <li><button type="button"><i data-lucide="file-text"></i>Turn my notes into meeting minutes</button></li>
+        </ul>
+        <ul class="ion-assistant__list" data-cat="audio" aria-label="Audio ideas" hidden>
+          <li class="ion-assistant__list-title t-label">Audio ideas</li>
+          <li><button type="button"><i data-lucide="audio-lines"></i>Transcribe this recording with speaker labels</button></li>
+          <li><button type="button"><i data-lucide="audio-lines"></i>Summarize the key points of this call</button></li>
+          <li><button type="button"><i data-lucide="audio-lines"></i>Write a 30-second intro script for a podcast</button></li>
+          <li><button type="button"><i data-lucide="audio-lines"></i>Turn this article into a voiceover</button></li>
+          <li><button type="button"><i data-lucide="audio-lines"></i>Translate this voice memo into English</button></li>
+        </ul>
+      </div>
+      <div class="ion-box__spot"></div>
+      <div class="ion-box__rim"></div>
+    </div>
+  </div>
+</div>

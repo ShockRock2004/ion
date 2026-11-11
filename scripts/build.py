@@ -48,6 +48,16 @@ GALLERY = [
         ("toggle", "Toggle", "Binary setting with labels.", "s", ""),
         ("badge", "Badge", "Announcement pill with a light sweep.", "s", ""),
     ]),
+    ("AI", "bot", [
+        ("assistant", "Assistant", "Orb, composer and Image / Document / Audio ideas.", "xl", ""),
+        ("prompt-box", "Prompt box", "Attach, pick a mode, talk or type.", "m", ""),
+        ("ai-loader", "AI loader", "A rim-lit sphere turns while the model works.", "m", ""),
+    ]),
+    ("Files & accounts", "user-round", [
+        ("file-upload", "File upload", "Hover the cloud. Drop files to queue them.", "m", ""),
+        ("google-signin", "Google sign-in", "Sign in and sign up with one button.", "m", ""),
+        ("profile-menu", "Profile menu", "Docked bottom-right; the menu opens upward.", "l", ""),
+    ]),
     ("Navigation", "panel-left", [
         ("sidebar", "Sidebar", "App navigation. Collapse it (Ctrl+B) and hover the icons.", "xl", ""),
     ]),
@@ -81,6 +91,7 @@ GALLERY = [
     ("Loading & motion", "loader", [
         ("spinners", "Spinners", "One spinner per job.", "l", ""),
         ("loading-states", "Loading states", "Busy buttons, thinking text, table placeholder.", "m", ""),
+        ("flux-loader", "Flux loader", "Glowing progress; each phase flies in letter by letter.", "m", ""),
         ("reveal", "Scroll reveal", "Sections fade up once as they enter.", "s", ""),
     ]),
 ]

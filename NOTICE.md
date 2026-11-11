@@ -8,6 +8,12 @@ Ion includes or adapts open-source work released under the MIT License. The MIT 
 | Glow box tracking and particles (`ion/ion.js`) | Magic UI | MIT |
 | Waveform analysis and voice picker (`ion/ion-voice.js`) | ElevenLabs UI | MIT |
 | Calendar presets and range rules (`ion/ion-calendar.js`) | Origin UI / React DayPicker | MIT |
+| Profile menu (`snippets/profile-menu.html`) | Kokonut UI, Profile Dropdown | MIT |
+| AI loader keyframes (`.ion-ai-loader`) | 21st.dev community: AI Loader, Berat Berkay Gökdemir | Not yet confirmed |
+| Prompt box layout (`ion/ion-ai.js`) | 21st.dev community: AI Prompt Box, Hossain Jahed | Not yet confirmed |
+| Assistant layout (`ion/ion-ai.js`) | 21st.dev community: AI Assistant Interface, Rafael Porto | Not yet confirmed |
+| Flux loader design (`[data-flux]`) | Ruixen UI, Progressive Flux Loader | Not yet confirmed |
+| File upload design (`[data-upload]`) | beUi, File Upload, Saurabh | Not yet confirmed |
 
 ```
 The MIT License

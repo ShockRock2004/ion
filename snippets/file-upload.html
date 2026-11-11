@@ -1,0 +1,33 @@
+<!-- Ion · File upload · ion.js. Dropzone + upload queue (progress, done, failed + retry). Start transfers on uploadadd {items}; report with el.upload.progress(id, pct) / .done(id) / .fail(id, msg). Remove data-demo and the JSON in real use. -->
+<div class="ion-box">
+  <div class="ion-box__inner" data-glow>
+    <div class="ion-box__mask"></div>
+    <div class="ion-box__content">
+      <div class="ion-upload" data-upload data-max-files="5" data-demo>
+        <div class="ion-upload__head">
+          <div><h3 class="ion-box__title">Upload package</h3><span class="ion-upload__count" data-upload-count></span></div>
+        </div>
+        <label class="ion-upload__drop">
+          <input type="file" multiple>
+          <svg class="ion-upload__cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs><linearGradient id="ion-upload-fill" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+            <path class="ion-upload__cloud-fill" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="url(#ion-upload-fill)" stroke="none"/>
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            <g class="ion-upload__arrow"><path d="M12 16.5v-5"/><path d="m9.5 14 2.5-2.5 2.5 2.5"/></g>
+          </svg>
+          <span class="ion-upload__title">Drop files to upload</span>
+          <span class="ion-upload__hint">PDF, images, video or zipped assets</span>
+          <span class="ion-btn ion-btn--ghost ion-btn--sm" aria-hidden="true">Browse</span>
+        </label>
+        <ul class="ion-upload__list" aria-label="Uploads"></ul>
+        <script type="application/json">{"items":[
+          {"name":"brand-assets.zip","size":18400000,"type":"application/zip","progress":100,"status":"success"},
+          {"name":"release-cut.mov","size":84200000,"type":"video/quicktime","progress":58,"status":"uploading"},
+          {"name":"vendor-contract.pdf","size":2800000,"type":"application/pdf","progress":32,"status":"error","error":"Connection lost"}
+        ]}</script>
+      </div>
+    </div>
+    <div class="ion-box__spot"></div>
+    <div class="ion-box__rim"></div>
+  </div>
+</div>
